@@ -4,3 +4,4 @@ export * from "./useToggle";
 export * from "./useDebounce";
 export * from "./useChickenDetail";
 export * from "./useLogin";
+export * from "./useRegister";

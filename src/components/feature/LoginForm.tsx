@@ -159,14 +159,24 @@ export const LoginForm: React.FC = () => {
       </form>
 
       {/* Footer Return Link */}
-      <div className="mt-8 pt-5 border-t border-gray-800/80 text-center text-xs text-gray-400">
-        <Link
-          href="/"
-          className="text-gray-400 hover:text-amber-400 transition-colors inline-flex items-center gap-1.5"
-        >
-          <span>←</span>
-          <span>กลับสู่หน้าร้านค้าหลัก</span>
-        </Link>
+      <div className="mt-8 pt-5 border-t border-gray-800/80 text-center text-xs text-gray-400 space-y-2">
+        <div>
+          ยังไม่มีบัญชีสมาชิก?{" "}
+          <Link
+            href="/register"
+            className="text-amber-400 font-semibold hover:text-amber-300 transition-colors ml-1"
+          >
+            สมัครสมาชิก VIP ฟรี
+          </Link>
+        </div>
+        <div>
+          <Link
+            href="/"
+            className="text-gray-400 hover:text-gray-300 transition-colors text-[11px] inline-flex items-center gap-1"
+          >
+            <span>← กลับสู่หน้าร้านค้าหลัก</span>
+          </Link>
+        </div>
       </div>
     </div>
   );

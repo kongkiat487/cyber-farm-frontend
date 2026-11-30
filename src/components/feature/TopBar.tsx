@@ -43,7 +43,7 @@ export const TopBar: React.FC = () => {
             </Link>
 
             <Link
-              href="#login"
+              href="/login"
               className="px-2.5 py-1 rounded-full text-gray-300 hover:text-white hover:bg-gray-800/80 transition-colors"
             >
               เข้าสู่ระบบ

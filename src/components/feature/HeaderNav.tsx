@@ -71,10 +71,13 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
 
         {/* Right Action buttons */}
         <div className="flex items-center gap-2 text-xs">
-          <button className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-800/80 hover:bg-gray-800 border border-gray-700 text-gray-200">
+          <Link
+            href="/login"
+            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-800/80 hover:bg-gray-800 hover:text-amber-400 border border-gray-700 text-gray-200 transition-colors"
+          >
             <span>👤</span>
             <span>เข้าสู่ระบบ / สมาชิก</span>
-          </button>
+          </Link>
           <button className="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gray-800/60 hover:bg-gray-800 text-gray-300 border border-gray-700/60">
             <span>📄</span>
             <span>ใบเสร็จ</span>

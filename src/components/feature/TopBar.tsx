@@ -31,8 +31,8 @@ export const TopBar: React.FC = () => {
 
           {/* Member Registration & Action Button (Production Look) */}
           <div className="flex items-center gap-2">
-            <Link
-              href="#member"
+            <button
+              type="button"
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-black font-semibold shadow-sm hover:shadow-amber-500/20 hover:scale-[1.02] transition-all cursor-pointer"
             >
               <span>👑</span>
@@ -40,10 +40,10 @@ export const TopBar: React.FC = () => {
               <span className="bg-black/80 text-amber-300 text-[10px] px-1.5 py-0.2 rounded-full font-bold ml-0.5">
                 ฟรี
               </span>
-            </Link>
+            </button>
 
             <Link
-              href="#login"
+              href="/login"
               className="px-2.5 py-1 rounded-full text-gray-300 hover:text-white hover:bg-gray-800/80 transition-colors"
             >
               เข้าสู่ระบบ

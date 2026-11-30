@@ -158,18 +158,9 @@ export const LoginForm: React.FC = () => {
 
         {/* Register CTA */}
         <div className="mt-6 pt-5 border-t border-gray-800 text-center text-xs text-gray-400 space-y-2">
-          <div>
-            ยังไม่มีบัญชีสมาชิก?{" "}
-            <Link
-              href="/register"
-              className="text-amber-400 font-semibold hover:text-amber-300 transition-colors ml-1"
-            >
-              สมัครสมาชิกใหม่ (ฟรี VIP)
-            </Link>
-          </div>
           <div className="text-[11px] text-gray-500">
-            หรือกลับสู่{" "}
-            <Link href="/" className="text-gray-300 hover:underline">
+            กลับสู่{" "}
+            <Link href="/" className="text-amber-400 hover:underline">
               หน้าร้านค้าหลัก
             </Link>
           </div>

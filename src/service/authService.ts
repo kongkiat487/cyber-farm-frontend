@@ -1,4 +1,4 @@
-import { LoginCredentials, UserProfile } from "@/type/authType";
+import { LoginCredentials, RegisterFormData, UserProfile } from "@/type/authType";
 
 // Mock user profiles for testing
 const MOCK_USERS: Record<string, UserProfile> = {
@@ -53,6 +53,44 @@ export const authService = {
     return {
       ...MOCK_USERS.buyer,
       phone: credentials.identifier,
+    };
+  },
+
+  async register(data: RegisterFormData): Promise<UserProfile> {
+    // Simulate API delay
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+
+    if (!data.fullName || !data.phone || !data.password) {
+      throw new Error("กรุณากรอกข้อมูลที่จำเป็นให้ครบถ้วน");
+    }
+
+    if (data.phone.length < 9) {
+      throw new Error("กรุณากรอกเบอร์โทรศัพท์ที่ถูกต้อง (อย่างน้อย 9-10 หลัก)");
+    }
+
+    if (data.password.length < 6) {
+      throw new Error("รหัสผ่านต้องมีความยาวอย่างน้อย 6 ตัวอักษร");
+    }
+
+    if (data.password !== data.confirmPassword) {
+      throw new Error("รหัสผ่านและการยืนยันรหัสผ่านไม่ตรงกัน");
+    }
+
+    if (!data.acceptTerms) {
+      throw new Error("กรุณากดยอมรับเงื่อนไขและนโยบายความเป็นส่วนตัว");
+    }
+
+    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+    const memberCode = data.accountType === "breeder" ? `CF-BRD${randomSuffix}` : `CF-VIP${randomSuffix}`;
+
+    return {
+      id: `usr-${Date.now()}`,
+      name: data.fullName,
+      role: data.accountType,
+      memberCode,
+      phone: data.phone,
+      farmName: data.farmName,
+      vipTier: data.accountType === "breeder" ? "platinum" : "gold",
     };
   },
 

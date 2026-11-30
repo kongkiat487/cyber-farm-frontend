@@ -32,7 +32,7 @@ export const TopBar: React.FC = () => {
           {/* Member Registration & Action Button (Production Look) */}
           <div className="flex items-center gap-2">
             <Link
-              href="#member"
+              href="/register"
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-black font-semibold shadow-sm hover:shadow-amber-500/20 hover:scale-[1.02] transition-all cursor-pointer"
             >
               <span>👑</span>

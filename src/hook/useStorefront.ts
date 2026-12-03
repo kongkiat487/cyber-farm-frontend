@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { farmService } from "@/service/farmService";
+import { useCart } from "./useCart";
 import {
   ChickenProduct,
   EggProduct,
@@ -10,7 +11,7 @@ import {
 } from "@/type/farmType";
 
 export function useStorefront() {
-  const [cartCount, setCartCount] = useState<number>(1);
+  const { cartCount, toastMessage, addToCart } = useCart();
   const [chickenList, setChickenList] = useState<ChickenProduct[]>([]);
   const [eggList, setEggList] = useState<EggProduct[]>([]);
   const [medicalList, setMedicalList] = useState<MedicalProduct[]>([]);
@@ -39,17 +40,14 @@ export function useStorefront() {
     loadData();
   }, []);
 
-  const addToCart = () => {
-    setCartCount((prev) => prev + 1);
-  };
-
   return {
     cartCount,
+    toastMessage,
     chickenList,
     eggList,
     medicalList,
     auctionList,
     isLoading,
-    addToCart,
+    addToCart: () => addToCart(1),
   };
 }

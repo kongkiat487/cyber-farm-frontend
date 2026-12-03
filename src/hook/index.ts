@@ -1,4 +1,5 @@
 export * from "./useStorefront";
+export * from "./useCart";
 export * from "./useTracking";
 export * from "./useToggle";
 export * from "./useDebounce";

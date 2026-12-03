@@ -6,6 +6,7 @@ export interface CategoryItem {
   badge?: string;
   badgeColor?: string;
   active?: boolean;
+  href?: string;
 }
 
 export interface AuctionCardItem {
@@ -89,6 +90,30 @@ export interface MedicalProduct {
   soldCount: number;
   imageUrl: string;
   description: string;
+  usageGuide?: string;
+  packageSize?: string;
+}
+
+export interface LiveStreamItem {
+  id: string;
+  title: string;
+  arena: string;
+  scheduleTime: string;
+  status: "live" | "upcoming" | "replay";
+  viewersCount: number;
+  matchup: string;
+  stakeLabel: string;
+  thumbnailUrl: string;
+  memberOnly?: boolean;
+}
+
+export interface LiveTicketPass {
+  id: string;
+  name: string;
+  duration: string;
+  price: number;
+  perks: string[];
+  recommended?: boolean;
 }
 
 export interface BloodlinePedigree {

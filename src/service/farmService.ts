@@ -4,10 +4,26 @@ import {
   MedicalProduct,
   AuctionCardItem,
   TrackingOrder,
+  LiveStreamItem,
+  LiveTicketPass,
 } from "@/type/farmType";
 
 // Mock Data Source - Data Access Layer
 const mockChickens: ChickenProduct[] = [
+  {
+    id: "chk-881",
+    code: "#CF-881",
+    name: "เจ้าพายุสายฟ้า",
+    fightStyle: "ม้าล่อสปีด แข้งหน้าถี่",
+    price: 35000,
+    originalPrice: 40000,
+    imageUrl: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=600&q=80",
+    weight: "2.70 กก.",
+    age: "10 เดือน",
+    bloodline: "พม่ารำวงลูกผสม",
+    winStats: "ชนะ 3 ไฟต์บ่อนมาตรฐาน",
+    status: "reserved",
+  },
   {
     id: "chk-101",
     code: "CF-101",
@@ -48,6 +64,33 @@ const mockChickens: ChickenProduct[] = [
     winStats: "ชนะ 3 ไฟต์ (ติดจอง)",
     status: "reserved",
   },
+  {
+    id: "chk-104",
+    code: "CF-104",
+    name: "เจ้ามรกต เชิงสนิท มุดมัดทุบหลัง",
+    fightStyle: "ป่าก๋อยร้อย เข้าปีกทุบตัว",
+    price: 32000,
+    originalPrice: 36000,
+    imageUrl: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=600&q=80",
+    weight: "2.80 กก.",
+    age: "12 เดือน",
+    bloodline: "ก๋อยเงินล้าน + ทองคำ",
+    winStats: "ชนะ 1 ไฟต์ (อัน 2)",
+    status: "available",
+  },
+  {
+    id: "chk-105",
+    code: "CF-105",
+    name: "เจ้าขุนแผน พม่าจอมลีลา แข้งเปล่าคม",
+    fightStyle: "พม่าม้าล่อยาว วิ่งสาดแข้ง",
+    price: 25000,
+    imageUrl: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=600&q=80",
+    weight: "2.65 กก.",
+    age: "9 เดือน",
+    bloodline: "เทาแสนล้าน + พญาครุฑ",
+    winStats: "คัดผ่านเตะเป้า 3 ยก",
+    status: "available",
+  },
 ];
 
 const mockEggs: EggProduct[] = [
@@ -87,6 +130,18 @@ const mockEggs: EggProduct[] = [
     availableCount: 6,
     imageUrl: "https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=600&q=80",
   },
+  {
+    id: "egg-04",
+    code: "PAIR-STORM-88",
+    pairName: "คู่ผสมแชมป์: พ่อพายุสายฟ้า X แม่มณีนิล",
+    fatherBloodline: "เจ้าพายุสายฟ้า (#CF-881 แชมป์ 3 ไฟต์)",
+    motherBloodline: "แม่มณีนิล (สายพม่ารำวงแท้)",
+    pricePerEgg: 4200,
+    tier: "Tier VIP",
+    guaranteeRate: "90%",
+    availableCount: 3,
+    imageUrl: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80",
+  },
 ];
 
 const mockMedicals: MedicalProduct[] = [
@@ -98,6 +153,8 @@ const mockMedicals: MedicalProduct[] = [
     rating: 4.9,
     soldCount: 1240,
     description: "บำรุงเลือด กำลังบินไม่ตก ฟื้นตัวเร็วหลังฝึกซ้อม",
+    usageGuide: "ป้อนครั้งละ 1-2 เม็ด เช้า-เย็น ต่อเนื่อง 7-14 วันก่อนออกชน",
+    packageSize: "กระปุก 100 เม็ด",
     imageUrl: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80",
   },
   {
@@ -108,6 +165,8 @@ const mockMedicals: MedicalProduct[] = [
     rating: 4.8,
     soldCount: 850,
     description: "แห้งไว ไม่แสบ ฆ่าเชื้อแบคทีเรีย ป้องกันการอักเสบ",
+    usageGuide: "ฉีดพ่นบริเวณแผลทันทีหลังทำความสะอาด เช้า-เย็น",
+    packageSize: "ขวดสเปรย์ 60 ml.",
     imageUrl: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=600&q=80",
   },
   {
@@ -118,6 +177,8 @@ const mockMedicals: MedicalProduct[] = [
     rating: 4.9,
     soldCount: 2100,
     description: "ซับแรงกระแทกได้ยอดเยี่ยม ไม่ทำให้คู่ซ้อมบาดเจ็บ",
+    usageGuide: "สวมครอบเดือยและพันเทปให้กระชับก่อนลงนวมซ้อม",
+    packageSize: "1 คู่ (ซ้าย-ขวา)",
     imageUrl: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=80",
   },
   {
@@ -128,7 +189,33 @@ const mockMedicals: MedicalProduct[] = [
     rating: 4.7,
     soldCount: 920,
     description: "สร้างความแข็งแกร่งของกระดูกแข้งและปากเดือย",
+    usageGuide: "ผสมน้ำดื่ม 2 หยด หรือป้อนโดยตรง 3 ครั้ง/สัปดาห์",
+    packageSize: "ขวด 120 ml.",
     imageUrl: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=600&q=80",
+  },
+  {
+    id: "med-05",
+    name: "ยาหยอดตาสูตรฟาร์ม ลดอาการตาอักเสบ-ตาปิด",
+    category: "รักษาแผล",
+    price: 240,
+    rating: 4.9,
+    soldCount: 1580,
+    description: "ช่วยลดอาการบวมแดง ขับน้ำตาและฟื้นฟูดวงตาหลังชน",
+    usageGuide: "หยอดข้างละ 1-2 หยด วันละ 2 เวลา",
+    packageSize: "ขวดหยด 15 ml.",
+    imageUrl: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=600&q=80",
+  },
+  {
+    id: "med-06",
+    name: "สังเวียนฝึกซ้อมพับเก็บได้ มาตรฐาน 3.2 เมตร",
+    category: "อุปกรณ์ฝึกซ้อม",
+    price: 1850,
+    rating: 4.8,
+    soldCount: 410,
+    description: "บุฟองน้ำกันกระแทกหนา 2 นิ้ว แข็งแรง พกพาสะดวก",
+    usageGuide: "กางประกอบภายใน 3 นาที เหมาะสำหรับซ้อมเตะเป้าและลงนวม",
+    packageSize: "ชุด 1 สังเวียน + กระเป๋า",
+    imageUrl: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=80",
   },
 ];
 
@@ -160,6 +247,99 @@ const mockAuctions: AuctionCardItem[] = [
     imageUrl: "https://images.unsplash.com/photo-1612170153139-6f881ff067e0?auto=format&fit=crop&w=600&q=80",
     status: "live",
     bidsCount: 9,
+  },
+  {
+    id: "auc-003",
+    code: "รหัส AUC-003",
+    title: "เจ้าเพชรแท้ ก๋อยพัฒนาร้อย เบอร์แข้งหนักหน่วง",
+    currentBid: 18000,
+    initialPrice: 18000,
+    countdown: "เปิดรอบ 20:00 น.",
+    bloodline: "ก๋อยเพชรดำ X เทพลีลา",
+    weight: "2.90 กก.",
+    age: "12 เดือน",
+    imageUrl: "https://images.unsplash.com/photo-1563281577-a7be47e20db9?auto=format&fit=crop&w=600&q=80",
+    status: "upcoming",
+    bidsCount: 0,
+  },
+  {
+    id: "auc-004",
+    code: "รหัส AUC-004",
+    title: "เจ้าแสงทอง ม้าล่อเงินล้าน (ปิดประมูลแล้ว)",
+    currentBid: 54000,
+    initialPrice: 20000,
+    countdown: "จบการประมูล",
+    bloodline: "พายุสายฟ้า + ทองคำแท้",
+    weight: "2.75 กก.",
+    age: "11 เดือน",
+    imageUrl: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=600&q=80",
+    status: "ended",
+    bidsCount: 27,
+  },
+];
+
+const mockLiveStreams: LiveStreamItem[] = [
+  {
+    id: "live-01",
+    title: "ถ่ายทอดสดทดสอบเชิงชน: คัดเกรดไก่หนุ่มสายพายุสายฟ้า (3 ยก)",
+    arena: "สนามซ้อม Cyber Arena (อยุธยา)",
+    scheduleTime: "กำลังถ่ายทอดสดขณะนี้",
+    status: "live",
+    viewersCount: 1428,
+    matchup: "เจ้าพายุจูเนียร์ (#CF-902) VS คู่ซ้อมแชมป์สนามกลาง",
+    stakeLabel: "โชว์เชิงชน + วัดความแม่นเดือย",
+    thumbnailUrl: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=1000&q=80",
+    memberOnly: false,
+  },
+  {
+    id: "live-02",
+    title: "ศึกสายเลือดเงินล้าน: รอบชิงชนะเลิศ ชมรมอนุรักษ์ไก่ชน",
+    arena: "สนามกีฬาไก่ชนมาตรฐานภาคกลาง",
+    scheduleTime: "วันนี้ 19:30 น.",
+    status: "upcoming",
+    viewersCount: 380,
+    matchup: "ซุ้ม Cyber Gamecock VS ซุ้มเพชรบูรพา",
+    stakeLabel: "ชิงเดิมพัน 660,000 บาท",
+    thumbnailUrl: "https://images.unsplash.com/photo-1612170153139-6f881ff067e0?auto=format&fit=crop&w=1000&q=80",
+    memberOnly: true,
+  },
+  {
+    id: "live-03",
+    title: "ย้อนหลัง: คลิปเตะเป้า #CF-881 เจ้าพายุสายฟ้า (ยก 2 ชนะน็อก)",
+    arena: "สนามมาตรฐานภาคกลาง",
+    scheduleTime: "ย้อนหลัง Full HD",
+    status: "replay",
+    viewersCount: 9420,
+    matchup: "เจ้าพายุสายฟ้า VS ยอดเชิงดอย",
+    stakeLabel: "สถิติ 330,000 บ. (ยก 2)",
+    thumbnailUrl: "https://images.unsplash.com/photo-1563281577-a7be47e20db9?auto=format&fit=crop&w=1000&q=80",
+    memberOnly: false,
+  },
+];
+
+const mockLiveTickets: LiveTicketPass[] = [
+  {
+    id: "pass-day",
+    name: "บัตรรับชมถ่ายทอดสด 1 วัน (Day Pass)",
+    duration: "ใช้งานได้ 24 ชั่วโมง",
+    price: 199,
+    perks: [
+      "ชมถ่ายทอดสดความคมชัด Full HD 1080p",
+      "สลับมุมกล้องได้ 2 มุม (มุมกว้าง / โคลสอัพ)",
+      "เข้าห้องแชทวิเคราะห์เชิงชนเรียลไทม์",
+    ],
+  },
+  {
+    id: "pass-vip",
+    name: "บัตร VIP Member รายเดือน (All-Access)",
+    duration: "30 วัน + สิทธิ์ดูย้อนหลังทั้งหมด",
+    price: 590,
+    recommended: true,
+    perks: [
+      "ชมสดทุกคู่เดือด + คลังคลิปเตะเป้า Full HD",
+      "รับสิทธิ์เข้าร่วมห้องประมูลสดทันที",
+      "ส่วนลดค่าจองไก่ชนและไข่เชื้อ 5% ตลอดเดือน",
+    ],
   },
 ];
 
@@ -201,6 +381,14 @@ export const farmService = {
 
   async getAuctionList(): Promise<AuctionCardItem[]> {
     return Promise.resolve(mockAuctions);
+  },
+
+  async getLiveStreamList(): Promise<LiveStreamItem[]> {
+    return Promise.resolve(mockLiveStreams);
+  },
+
+  async getLiveTicketPasses(): Promise<LiveTicketPass[]> {
+    return Promise.resolve(mockLiveTickets);
   },
 
   async getTrackingById(id: string): Promise<TrackingOrder | null> {

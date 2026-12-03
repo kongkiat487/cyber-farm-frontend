@@ -6,11 +6,19 @@ import { Button } from "@/components/ui/Button";
 export interface MedicalCardProps {
   product: MedicalProduct;
   onAddToCart?: (product: MedicalProduct) => void;
+  onClick?: (product: MedicalProduct) => void;
 }
 
-export const MedicalCard: React.FC<MedicalCardProps> = ({ product, onAddToCart }) => {
+export const MedicalCard: React.FC<MedicalCardProps> = ({
+  product,
+  onAddToCart,
+  onClick,
+}) => {
   return (
-    <div className="rounded-xl overflow-hidden bg-[#131a29] border border-gray-800 hover:border-blue-500/50 transition-all duration-300 flex flex-col group text-white shadow-lg">
+    <div
+      onClick={() => onClick?.(product)}
+      className="rounded-xl overflow-hidden bg-[#131a29] border border-gray-800 hover:border-blue-500/50 transition-all duration-300 flex flex-col group text-white shadow-lg cursor-pointer"
+    >
       <div className="relative h-40 bg-gray-950 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -50,7 +58,10 @@ export const MedicalCard: React.FC<MedicalCardProps> = ({ product, onAddToCart }
             size="sm"
             variant="primary"
             className="text-xs px-3"
-            onClick={() => onAddToCart?.(product)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onAddToCart?.(product);
+            }}
           >
             + เพิ่มลงตะกร้า
           </Button>

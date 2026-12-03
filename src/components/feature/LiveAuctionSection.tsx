@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { AuctionCardItem } from "@/type/farmType";
 import { formatCurrency, formatNumber } from "@/utils/formatNumber";
 import { Button } from "@/components/ui/Button";
@@ -141,10 +142,13 @@ export const LiveAuctionSection: React.FC<{ auctions?: AuctionCardItem[] }> = ({
           </p>
         </div>
 
-        <button className="self-start sm:self-center flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-700/80 hover:bg-rose-600 text-xs font-semibold transition-all">
+        <Link
+          href="/auctions"
+          className="self-start sm:self-center flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-700/80 hover:bg-rose-600 text-xs font-semibold transition-all"
+        >
           <span>เข้าสู่ห้องประมูลเต็มรูปแบบ</span>
           <span>→</span>
-        </button>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

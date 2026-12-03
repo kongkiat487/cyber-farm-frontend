@@ -13,7 +13,6 @@ export const LoginForm: React.FC = () => {
     state,
     handleFieldChange,
     toggleShowPassword,
-    setDemoAccount,
     handleLogin,
   } = useLogin();
 
@@ -35,37 +34,6 @@ export const LoginForm: React.FC = () => {
         <p className="text-xs text-gray-400">
           กรอกข้อมูลประจำตัวของคุณเพื่อเข้าสู่ระบบศูนย์รวมสายพันธุ์ไก่ชน
         </p>
-      </div>
-
-      {/* Quick Demo Switcher Pills */}
-      <div className="mb-6 p-3 rounded-2xl bg-[#080d18] border border-gray-800">
-        <div className="text-[11px] text-gray-400 mb-2 font-medium flex items-center justify-between">
-          <span>⚡ ทดสอบเลือกบทบาท (Demo Account):</span>
-          <span className="text-[10px] text-amber-400/80">คลิกเพื่อกรอกอัตโนมัติ</span>
-        </div>
-        <div className="grid grid-cols-3 gap-1.5 text-xs">
-          <button
-            type="button"
-            onClick={() => setDemoAccount("buyer")}
-            className="py-2 px-2 rounded-xl bg-gray-900/90 hover:bg-amber-500/20 hover:text-amber-300 text-gray-300 text-[11px] font-semibold transition-all border border-gray-800 hover:border-amber-500/30 text-center cursor-pointer"
-          >
-            👑 ลูกค้า VIP
-          </button>
-          <button
-            type="button"
-            onClick={() => setDemoAccount("breeder")}
-            className="py-2 px-2 rounded-xl bg-gray-900/90 hover:bg-emerald-500/20 hover:text-emerald-300 text-gray-300 text-[11px] font-semibold transition-all border border-gray-800 hover:border-emerald-500/30 text-center cursor-pointer"
-          >
-            🧬 บรีดเดอร์
-          </button>
-          <button
-            type="button"
-            onClick={() => setDemoAccount("admin")}
-            className="py-2 px-2 rounded-xl bg-gray-900/90 hover:bg-blue-500/20 hover:text-blue-300 text-gray-300 text-[11px] font-semibold transition-all border border-gray-800 hover:border-blue-500/30 text-center cursor-pointer"
-          >
-            🛡️ เจ้าของฟาร์ม
-          </button>
-        </div>
       </div>
 
       {/* Error Alert */}

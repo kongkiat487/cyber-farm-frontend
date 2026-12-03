@@ -41,46 +41,6 @@ export const RegisterForm: React.FC = () => {
         </p>
       </div>
 
-      {/* Account Type Selector */}
-      <div className="mb-5">
-        <label className="text-xs font-semibold text-gray-300 block mb-2">
-          เลือกประเภทบัญชีผู้ใช้:
-        </label>
-        <div className="grid grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onClick={() => handleFieldChange("accountType", "buyer")}
-            className={`p-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
-              form.accountType === "buyer"
-                ? "border-amber-500 bg-amber-500/15 text-white shadow-md shadow-amber-500/10"
-                : "border-gray-800 bg-[#080d18] text-gray-400 hover:border-gray-700"
-            }`}
-          >
-            <div className="flex items-center gap-2">
-              <span className="text-base">🛒</span>
-              <span className="font-bold text-xs text-white">ลูกค้า / ซุ้มชนไก่</span>
-            </div>
-            <p className="text-[10px] text-gray-400 mt-1">ซื้อไก่ชน ไข่เชื้อ ประมูลสด</p>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleFieldChange("accountType", "breeder")}
-            className={`p-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
-              form.accountType === "breeder"
-                ? "border-emerald-500 bg-emerald-500/15 text-white shadow-md shadow-emerald-500/10"
-                : "border-gray-800 bg-[#080d18] text-gray-400 hover:border-gray-700"
-            }`}
-          >
-            <div className="flex items-center gap-2">
-              <span className="text-base">🧬</span>
-              <span className="font-bold text-xs text-white">บรีดเดอร์ฟาร์ม</span>
-            </div>
-            <p className="text-[10px] text-gray-400 mt-1">ฝากขาย & ออกใบรับรอง DNA</p>
-          </button>
-        </div>
-      </div>
-
       {/* Error Alert */}
       {state.error && (
         <div className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">

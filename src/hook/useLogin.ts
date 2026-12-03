@@ -34,18 +34,6 @@ export function useLogin() {
     setShowPassword((prev) => !prev);
   };
 
-  const setDemoAccount = (role: "admin" | "breeder" | "buyer") => {
-    const creds: Record<"admin" | "breeder" | "buyer", LoginCredentials> = {
-      admin: { identifier: "admin@cyberfarm.com", password: "admin123password", rememberMe: true },
-      breeder: { identifier: "breeder@cyberfarm.com", password: "breeder123password", rememberMe: true },
-      buyer: { identifier: "0891234567", password: "buyer123password", rememberMe: true },
-    };
-    setForm(creds[role]);
-    if (state.error) {
-      setState((prev) => ({ ...prev, error: null }));
-    }
-  };
-
   const handleLogin = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
 
@@ -83,7 +71,6 @@ export function useLogin() {
     state,
     handleFieldChange,
     toggleShowPassword,
-    setDemoAccount,
     handleLogin,
   };
 }

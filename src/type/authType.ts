@@ -12,14 +12,13 @@ export interface RegisterFormData {
   province?: string;
   password: string;
   confirmPassword: string;
-  accountType: "buyer" | "breeder";
   acceptTerms: boolean;
 }
 
 export interface UserProfile {
   id: string;
   name: string;
-  role: "admin" | "breeder" | "buyer" | "guest";
+  role: "admin" | "breeder" | "buyer" | "member" | "guest";
   memberCode?: string;
   phone?: string;
   farmName?: string;

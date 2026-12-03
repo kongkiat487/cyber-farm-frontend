@@ -131,7 +131,7 @@ export default function LoginPage() {
 
       {/* Bottom Footer */}
       <footer className="p-4 text-center text-xs text-gray-400 border-t border-gray-900/80">
-        © {new Date().getFullYear()} CYBER GAMECOCK FARM. สงวนลิขสิทธิ์ทั้งหมด
+        © 2026 CYBER GAMECOCK FARM. สงวนลิขสิทธิ์ทั้งหมด
       </footer>
     </div>
   );

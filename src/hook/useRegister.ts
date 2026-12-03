@@ -16,7 +16,6 @@ export function useRegister() {
     province: "",
     password: "",
     confirmPassword: "",
-    accountType: "buyer",
     acceptTerms: false,
   });
 

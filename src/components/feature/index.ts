@@ -1,5 +1,6 @@
 export * from "./TopBar";
 export * from "./HeaderNav";
+export * from "./SidebarNav";
 export * from "./Footer";
 export * from "./HeroBanner";
 export * from "./CategoryCard";

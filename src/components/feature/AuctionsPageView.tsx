@@ -9,6 +9,7 @@ import { formatCurrency } from "@/utils/formatNumber";
 import { PageShell } from "./PageShell";
 import { AuctionCard } from "./LiveAuctionSection";
 import { Badge } from "@/components/ui/Badge";
+import { Icon } from "@/components/ui/Icon";
 
 type AuctionStatusFilter = "all" | AuctionCardItem["status"];
 
@@ -82,67 +83,67 @@ export const AuctionsPageView: React.FC = () => {
       ...prev.slice(0, 7),
     ]);
 
-    setBidNotice(`เคาะราคา ${item.code} สำเร็จที่ ${formatCurrency(nextBid)}!`);
+    setBidNotice(`เคาะราคา ${item.code} สำเร็จที่ ${formatCurrency(nextBid)}`);
   };
 
   return (
     <PageShell cartCount={cartCount} toastMessage={toastMessage}>
       {/* Page Header Banner */}
-      <section className="rounded-2xl bg-gradient-to-br from-[#351016] via-[#1a121d] to-[#0f1422] border border-rose-500/30 p-6 sm:p-8 shadow-2xl">
+      <section className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping" />
-              <Badge variant="danger" size="sm">
+              <Badge variant="danger" pulse size="sm">
                 LIVE AUCTION ROOM
               </Badge>
-              <Badge variant="warning" size="sm">
-                🔒 สิทธิ์เฉพาะ Member
+              <Badge variant="neutral" size="sm">
+                สิทธิ์เฉพาะ Member
               </Badge>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
-              <span>🔨</span>
-              <span>ห้องประมูลสดออนไลน์ (Cyber Gamecock Auction)</span>
+            <h1 className="text-2xl font-bold text-slate-900">
+              ห้องประมูลสดออนไลน์ (Cyber Gamecock Auction)
             </h1>
-            <p className="text-xs sm:text-sm text-rose-100/80 max-w-2xl">
+            <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
               เปิดประมูลไก่ชนสายพันธุ์ระดับท็อปฟาร์ม เคาะเพิ่มครั้งละ 500 บาท
               ทุกตัวมีคลิปเตะเป้าและใบรับรองสายเลือด DNA 3 รุ่น
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 shrink-0">
-            <Link
-              href="/login"
-              className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold shadow-lg transition-colors"
-            >
-              เข้าสู่ระบบเพื่อยืนยันสิทธิ์ Member
-            </Link>
-          </div>
+          <Link
+            href="/login"
+            className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors shrink-0"
+          >
+            เข้าสู่ระบบเพื่อยืนยันสิทธิ์ Member
+          </Link>
         </div>
       </section>
 
       {bidNotice && (
-        <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-medium flex items-center justify-between">
-          <span>✅ {bidNotice}</span>
+        <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-center justify-between">
+          <span className="inline-flex items-center gap-2">
+            <Icon name="check" size={14} className="text-emerald-600" />
+            <span>{bidNotice}</span>
+          </span>
           <button
             type="button"
             onClick={() => setBidNotice(null)}
-            className="text-gray-400 hover:text-white cursor-pointer"
+            className="text-slate-500 hover:text-slate-900 cursor-pointer"
+            aria-label="ปิด"
           >
-            ✕
+            <Icon name="close" size={14} />
           </button>
         </div>
       )}
 
       {/* Filter Tabs */}
-      <section className="flex flex-wrap items-center justify-between gap-3 bg-[#111827] border border-gray-800 rounded-2xl p-4">
+      <section className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-4">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           {(
             [
               { id: "all", label: "ทั้งหมด" },
-              { id: "live", label: "🔴 กำลังเปิดประมูล (Live)" },
-              { id: "upcoming", label: "⏳ รอเปิดรอบประมูล" },
-              { id: "ended", label: "🏁 ปิดการประมูลแล้ว" },
+              { id: "live", label: "กำลังเปิดประมูล (Live)" },
+              { id: "upcoming", label: "รอเปิดรอบประมูล" },
+              { id: "ended", label: "ปิดการประมูลแล้ว" },
             ] as const
           ).map((tab) => (
             <button
@@ -151,8 +152,8 @@ export const AuctionsPageView: React.FC = () => {
               onClick={() => setStatusFilter(tab.id)}
               className={`px-3.5 py-1.5 rounded-lg border font-medium transition-colors cursor-pointer ${
                 statusFilter === tab.id
-                  ? "bg-rose-600 text-white border-rose-500 font-bold"
-                  : "bg-[#0b101b] text-gray-300 border-gray-800 hover:border-gray-700"
+                  ? "bg-slate-900 text-white border-slate-900"
+                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
               }`}
             >
               {tab.label}
@@ -160,8 +161,8 @@ export const AuctionsPageView: React.FC = () => {
           ))}
         </div>
 
-        <span className="text-xs text-gray-400">
-          แสดง <b className="text-rose-400">{filteredAuctions.length}</b> รายการ
+        <span className="text-xs text-slate-500">
+          แสดง <b className="text-slate-900">{filteredAuctions.length}</b> รายการ
         </span>
       </section>
 
@@ -173,7 +174,7 @@ export const AuctionsPageView: React.FC = () => {
               {[1, 2].map((n) => (
                 <div
                   key={n}
-                  className="h-96 rounded-xl bg-[#131a29] border border-gray-800 animate-pulse"
+                  className="h-96 rounded-xl bg-white border border-slate-200 animate-pulse"
                 />
               ))}
             </div>
@@ -202,28 +203,28 @@ export const AuctionsPageView: React.FC = () => {
 
         {/* Sidebar: Live Bid History & Rules */}
         <aside className="lg:col-span-4 space-y-5">
-          <div className="rounded-2xl bg-[#111827] border border-gray-800 p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-gray-800 pb-3">
-              <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="rounded-xl bg-white border border-slate-200 p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span>ความเคลื่อนไหวราคาล่าสุด</span>
               </h2>
-              <span className="text-[10px] text-gray-400">Real-time</span>
+              <span className="text-[11px] text-slate-400">Real-time</span>
             </div>
 
             <div className="space-y-2.5">
               {bidLogs.map((log) => (
                 <div
                   key={log.id}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-[#0b101b] border border-gray-800/80 text-xs"
+                  className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs"
                 >
                   <div>
-                    <div className="font-bold text-white">{log.bidder}</div>
-                    <div className="text-[10px] text-gray-400">
+                    <div className="font-semibold text-slate-900">{log.bidder}</div>
+                    <div className="text-[11px] text-slate-500">
                       {log.code} • {log.timeLabel}
                     </div>
                   </div>
-                  <div className="font-extrabold text-amber-400">
+                  <div className="font-bold text-amber-700">
                     {formatCurrency(log.amount)}
                   </div>
                 </div>
@@ -231,9 +232,9 @@ export const AuctionsPageView: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#111827] border border-gray-800 p-5 space-y-3 text-xs">
-            <h3 className="font-bold text-white text-sm">📌 กติกาการประมูล Cyber Farm</h3>
-            <ul className="space-y-2 text-gray-400 list-disc list-inside leading-relaxed">
+          <div className="rounded-xl bg-white border border-slate-200 p-5 space-y-3 text-xs">
+            <h3 className="font-bold text-slate-900 text-sm">กติกาการประมูล Cyber Farm</h3>
+            <ul className="space-y-2 text-slate-600 list-disc list-inside leading-relaxed">
               <li>สมาชิกสามารถเคาะราคาเพิ่มขั้นต่ำครั้งละ 500 บาท</li>
               <li>ผู้ชนะการประมูลมัดจำ 30% ภายใน 24 ชั่วโมงหลังปิดประมูล</li>
               <li>รับประกันสายเลือดแท้พร้อมส่งรถตู้ควบคุมอุณหภูมิทั่วไทย</li>

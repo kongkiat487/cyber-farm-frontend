@@ -10,6 +10,7 @@ import { MedicalCard } from "./MedicalCard";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
+import { Icon } from "@/components/ui/Icon";
 
 type CategoryFilter = "all" | MedicalProduct["category"];
 type SortOption = "popular" | "price-asc" | "price-desc";
@@ -61,7 +62,7 @@ export const EquipmentsPageView: React.FC = () => {
   return (
     <PageShell cartCount={cartCount} toastMessage={toastMessage}>
       {/* Page Header Banner */}
-      <section className="rounded-2xl bg-gradient-to-br from-[#0c1424] via-[#121d33] to-[#0f172a] border border-blue-500/25 p-6 sm:p-8 shadow-xl">
+      <section className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -72,45 +73,44 @@ export const EquipmentsPageView: React.FC = () => {
                 จัดส่งด่วนทั่วประเทศ
               </Badge>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
-              <span>💊</span>
-              <span>อุปกรณ์ & เวชภัณฑ์มาตรฐานฟาร์ม (Farm Supplies)</span>
+            <h1 className="text-2xl font-bold text-slate-900">
+              อุปกรณ์ & เวชภัณฑ์มาตรฐานฟาร์ม (Farm Supplies)
             </h1>
-            <p className="text-xs sm:text-sm text-gray-300 max-w-2xl">
+            <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
               ยาสมุนไพรบำรุงกำลัง วิตามินเสริมกระดูกเดือย ยารักษาแผลสด นวมครอบเดือย
               และสังเวียนซ้อมคัดสรรโดยสัตวแพทย์ประจำฟาร์ม
             </p>
           </div>
 
-          <div className="bg-black/40 border border-gray-800 rounded-xl px-4 py-3 text-right shrink-0">
-            <div className="text-xl font-black text-blue-400">{products.length} รายการ</div>
-            <div className="text-[11px] text-gray-400">พร้อมจัดส่งทุกวัน</div>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl px-5 py-3 text-right shrink-0">
+            <div className="text-xl font-bold text-slate-900">{products.length} รายการ</div>
+            <div className="text-[11px] text-slate-500">พร้อมจัดส่งทุกวัน</div>
           </div>
         </div>
       </section>
 
       {/* Search, Category & Sort */}
-      <section className="rounded-2xl bg-[#111827] border border-gray-800 p-4 space-y-3">
+      <section className="rounded-xl bg-white border border-slate-200 p-4 space-y-3">
         <div className="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
           <div className="relative flex-1 max-w-md">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs">
-              🔍
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+              <Icon name="search" size={15} />
             </span>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="ค้นหาชื่อยา วิตามิน หรืออุปกรณ์ฝึกซ้อม..."
-              className="w-full bg-[#0b101b] border border-gray-700 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder:text-gray-500 focus:outline-none focus:border-blue-500"
+              className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-4 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-600 focus:bg-white"
             />
           </div>
 
           <div className="flex items-center gap-2 text-xs">
-            <span className="text-gray-400">เรียงตาม:</span>
+            <span className="text-slate-500">เรียงตาม:</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="bg-[#0b101b] border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
+              className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-600"
             >
               <option value="popular">ยอดนิยม (ขายดี)</option>
               <option value="price-asc">ราคา: ต่ำ → สูง</option>
@@ -119,7 +119,7 @@ export const EquipmentsPageView: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs pt-2 border-t border-gray-800/80">
+        <div className="flex flex-wrap items-center gap-2 text-xs pt-2 border-t border-slate-100">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
@@ -127,8 +127,8 @@ export const EquipmentsPageView: React.FC = () => {
               onClick={() => setCategoryFilter(cat)}
               className={`px-3 py-1.5 rounded-lg border font-medium transition-colors cursor-pointer ${
                 categoryFilter === cat
-                  ? "bg-blue-600 text-white border-blue-500 font-bold"
-                  : "bg-[#0b101b] text-gray-300 border-gray-800 hover:border-gray-700"
+                  ? "bg-slate-900 text-white border-slate-900"
+                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
               }`}
             >
               {cat === "all" ? "ทั้งหมด" : cat}
@@ -144,14 +144,16 @@ export const EquipmentsPageView: React.FC = () => {
             {[1, 2, 3, 4].map((n) => (
               <div
                 key={n}
-                className="h-72 rounded-xl bg-[#131a29] border border-gray-800 animate-pulse"
+                className="h-72 rounded-xl bg-white border border-slate-200 animate-pulse"
               />
             ))}
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="text-center py-14 rounded-2xl bg-[#111827] border border-gray-800 space-y-2">
-            <div className="text-3xl">💊</div>
-            <p className="text-sm font-semibold text-white">ไม่พบสินค้าในหมวดหมู่นี้</p>
+          <div className="text-center py-14 rounded-xl bg-white border border-slate-200 space-y-2">
+            <div className="flex justify-center text-slate-400">
+              <Icon name="pill" size={28} />
+            </div>
+            <p className="text-sm font-semibold text-slate-900">ไม่พบสินค้าในหมวดหมู่นี้</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -176,8 +178,8 @@ export const EquipmentsPageView: React.FC = () => {
           selectedProduct ? (
             <>
               <div>
-                <div className="text-[11px] text-gray-500">ราคาจำหน่าย</div>
-                <div className="text-xl font-black text-blue-600">
+                <div className="text-xs text-slate-500">ราคาจำหน่าย</div>
+                <div className="text-xl font-bold text-slate-900">
                   {formatCurrency(selectedProduct.price)}
                 </div>
               </div>
@@ -193,7 +195,7 @@ export const EquipmentsPageView: React.FC = () => {
                     setSelectedProduct(null);
                   }}
                 >
-                  + เพิ่มลงตะกร้า
+                  เพิ่มลงตะกร้า
                 </Button>
               </div>
             </>
@@ -201,8 +203,8 @@ export const EquipmentsPageView: React.FC = () => {
         }
       >
         {selectedProduct && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-gray-700">
-            <div className="rounded-xl overflow-hidden bg-gray-100 h-56">
+          <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs text-slate-700">
+            <div className="rounded-xl overflow-hidden bg-slate-100 h-56 border border-slate-200">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={selectedProduct.imageUrl}
@@ -215,29 +217,30 @@ export const EquipmentsPageView: React.FC = () => {
                 <Badge variant="primary" size="sm">
                   {selectedProduct.category}
                 </Badge>
-                <span className="text-amber-600 font-semibold">
-                  ★ {selectedProduct.rating.toFixed(1)}
+                <span className="inline-flex items-center gap-1 text-amber-700 font-semibold">
+                  <Icon name="star" size={13} />
+                  <span>{selectedProduct.rating.toFixed(1)}</span>
                 </span>
-                <span className="text-gray-500">
+                <span className="text-slate-500">
                   ขายแล้ว {formatNumber(selectedProduct.soldCount)} ชิ้น
                 </span>
               </div>
 
-              <p className="text-sm text-gray-800 leading-relaxed">
+              <p className="text-sm text-slate-800 leading-relaxed">
                 {selectedProduct.description}
               </p>
 
               {selectedProduct.packageSize && (
-                <div className="p-2.5 rounded-lg bg-gray-50 border border-gray-200">
-                  <span className="font-bold text-gray-900">ขนาดบรรจุ: </span>
+                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                  <span className="font-semibold text-slate-900">ขนาดบรรจุ: </span>
                   <span>{selectedProduct.packageSize}</span>
                 </div>
               )}
 
               {selectedProduct.usageGuide && (
-                <div className="p-2.5 rounded-lg bg-blue-50 border border-blue-200">
-                  <div className="font-bold text-blue-900 mb-0.5">วิธีใช้งาน / คำแนะนำ:</div>
-                  <div className="text-blue-800">{selectedProduct.usageGuide}</div>
+                <div className="p-3 rounded-lg bg-amber-50 border border-amber-200">
+                  <div className="font-semibold text-amber-900 mb-0.5">วิธีใช้งาน / คำแนะนำ:</div>
+                  <div className="text-amber-800">{selectedProduct.usageGuide}</div>
                 </div>
               )}
             </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLogin } from "@/hook/useLogin";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { Icon } from "@/components/ui/Icon";
 
 export const LoginForm: React.FC = () => {
   const {
@@ -19,52 +20,41 @@ export const LoginForm: React.FC = () => {
   return (
     <div className="w-full max-w-md mx-auto">
       {/* Form Header */}
-      <div className="space-y-2 mb-6">
-        <div className="flex items-center gap-2 lg:hidden mb-2">
-          <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-xl">
-            🐓
-          </div>
-          <span className="text-sm font-extrabold text-white">
-            CYBER <span className="text-amber-400">GAMECOCK</span>
-          </span>
-        </div>
-        <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+      <div className="space-y-1.5 mb-6">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
           เข้าสู่ระบบสมาชิก
         </h1>
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-slate-500">
           กรอกข้อมูลประจำตัวของคุณเพื่อเข้าสู่ระบบศูนย์รวมสายพันธุ์ไก่ชน
         </p>
       </div>
 
       {/* Error Alert */}
       {state.error && (
-        <div className="mb-5 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
-          <span>⚠️</span>
+        <div className="mb-5 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+          <Icon name="info" size={15} />
           <span>{state.error}</span>
         </div>
       )}
 
       {/* Main Login Form */}
       <form onSubmit={handleLogin} className="space-y-4">
-        <div>
-          <Input
-            label="เบอร์โทรศัพท์ / อีเมล / รหัสสมาชิก"
-            placeholder="เช่น 089-xxx-xxxx หรือ CF-881"
-            value={form.identifier}
-            onChange={(e) => handleFieldChange("identifier", e.target.value)}
-            required
-            disabled={state.isLoading}
-            className="text-white placeholder:text-gray-500 bg-[#080d18] border-gray-800 focus:border-amber-500"
-          />
-        </div>
+        <Input
+          label="เบอร์โทรศัพท์ / อีเมล / รหัสสมาชิก"
+          placeholder="เช่น 089-xxx-xxxx หรือ CF-881"
+          value={form.identifier}
+          onChange={(e) => handleFieldChange("identifier", e.target.value)}
+          required
+          disabled={state.isLoading}
+        />
 
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <label className="text-sm font-medium text-gray-300">รหัสผ่าน</label>
+            <label className="text-xs font-medium text-slate-700">รหัสผ่าน</label>
             <button
               type="button"
               onClick={() => alert("ระบบกู้คืนรหัสผ่านจะเปิดให้บริการในเฟสถัดไป")}
-              className="text-[11px] text-amber-400/90 hover:text-amber-300 transition-colors"
+              className="text-xs text-amber-700 hover:underline cursor-pointer"
             >
               ลืมรหัสผ่าน?
             </button>
@@ -77,31 +67,33 @@ export const LoginForm: React.FC = () => {
               onChange={(e) => handleFieldChange("password", e.target.value)}
               required
               disabled={state.isLoading}
-              className="w-full px-3 py-2 border rounded-lg text-sm bg-[#080d18] transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:bg-gray-800 border-gray-800 focus:ring-amber-500 focus:border-amber-500 text-white placeholder:text-gray-500 pr-10"
+              className="w-full px-3 py-2 border rounded-lg text-sm bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-amber-200 disabled:opacity-50 disabled:bg-slate-100 border-slate-200 focus:border-amber-600 text-slate-900 placeholder:text-slate-400 pr-10"
             />
             <button
               type="button"
               onClick={toggleShowPassword}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200 text-xs cursor-pointer select-none"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+              aria-label={showPassword ? "ซ่อนรหัสผ่าน" : "แสดงรหัสผ่าน"}
             >
-              {showPassword ? "👁️ ซ่อน" : "👁️‍🗨️ ดู"}
+              <Icon name={showPassword ? "eyeOff" : "eye"} size={16} />
             </button>
           </div>
         </div>
 
         {/* Remember me & Security */}
         <div className="flex items-center justify-between text-xs pt-1">
-          <label className="flex items-center gap-2 text-gray-400 hover:text-gray-300 cursor-pointer select-none">
+          <label className="flex items-center gap-2 text-slate-600 hover:text-slate-900 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={form.rememberMe}
               onChange={(e) => handleFieldChange("rememberMe", e.target.checked)}
-              className="w-4 h-4 rounded border-gray-800 bg-[#080d18] text-amber-500 focus:ring-amber-500/30"
+              className="w-4 h-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
             />
             <span>จดจำการเข้าสู่ระบบ</span>
           </label>
-          <span className="text-gray-400 text-[11px] flex items-center gap-1">
-            <span>🔒</span> SSL 256-bit
+          <span className="text-slate-400 text-[11px] inline-flex items-center gap-1">
+            <Icon name="lock" size={12} />
+            <span>SSL 256-bit</span>
           </span>
         </div>
 
@@ -109,30 +101,30 @@ export const LoginForm: React.FC = () => {
         <div className="pt-2">
           <Button
             type="submit"
-            variant="amber"
+            variant="primary"
             size="lg"
-            className="w-full text-sm font-bold shadow-lg shadow-amber-500/20 py-2.5 transition-all hover:shadow-amber-500/30"
+            className="w-full font-semibold py-2.5"
             disabled={state.isLoading}
           >
             {state.isLoading ? (
               <div className="flex items-center gap-2">
-                <span className="inline-block w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
+                <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 <span>กำลังตรวจสอบข้อมูล...</span>
               </div>
             ) : (
-              "เข้าสู่ระบบ (Sign In) →"
+              "เข้าสู่ระบบ (Sign In)"
             )}
           </Button>
         </div>
       </form>
 
       {/* Footer Return Link */}
-      <div className="mt-8 pt-5 border-t border-gray-800/80 text-center text-xs text-gray-400 space-y-2">
+      <div className="mt-7 pt-5 border-t border-slate-100 text-center text-xs text-slate-500 space-y-2">
         <div>
           ยังไม่มีบัญชีสมาชิก?{" "}
           <Link
             href="/register"
-            className="text-amber-400 font-semibold hover:text-amber-300 transition-colors ml-1"
+            className="text-amber-700 font-semibold hover:underline ml-1"
           >
             สมัครสมาชิก VIP ฟรี
           </Link>
@@ -140,9 +132,10 @@ export const LoginForm: React.FC = () => {
         <div>
           <Link
             href="/"
-            className="text-gray-400 hover:text-gray-300 transition-colors text-[11px] inline-flex items-center gap-1"
+            className="text-slate-500 hover:text-slate-800 inline-flex items-center gap-1"
           >
-            <span>← กลับสู่หน้าร้านค้าหลัก</span>
+            <Icon name="arrowLeft" size={13} />
+            <span>กลับสู่หน้าร้านค้าหลัก</span>
           </Link>
         </div>
       </div>

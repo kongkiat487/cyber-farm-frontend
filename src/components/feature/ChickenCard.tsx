@@ -3,6 +3,7 @@ import { ChickenProduct } from "@/type/farmType";
 import { formatCurrency } from "@/utils/formatNumber";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 
 export interface ChickenCardProps {
   product: ChickenProduct;
@@ -20,27 +21,26 @@ export const ChickenCard: React.FC<ChickenCardProps> = ({
   return (
     <div
       onClick={() => onClick?.(product)}
-      className="rounded-xl overflow-hidden bg-[#131a29] border border-gray-800 hover:border-amber-500/50 hover:-translate-y-1 transition-all duration-300 flex flex-col group text-white shadow-lg cursor-pointer"
+      className="rounded-xl overflow-hidden bg-white border border-slate-200 hover:border-slate-300 transition-colors flex flex-col group text-slate-900 cursor-pointer"
     >
-      <div className="relative h-52 bg-gray-950 overflow-hidden">
+      <div className="relative h-52 bg-slate-100 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={product.imageUrl}
           alt={product.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#131a29] via-transparent to-black/40" />
 
-        <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-          <Badge variant="warning" size="sm">
+        <div className="absolute top-3 left-3 flex items-center gap-1.5">
+          <Badge variant="dark" size="sm">
             {product.code}
           </Badge>
-          <span className="bg-black/60 backdrop-blur-md text-[10px] text-amber-300 px-2 py-0.5 rounded border border-amber-500/30">
+          <span className="bg-white/95 text-slate-700 text-[11px] font-medium px-2 py-0.5 rounded border border-slate-200">
             {product.winStats}
           </span>
         </div>
 
-        <div className="absolute top-2.5 right-2.5">
+        <div className="absolute top-3 right-3">
           <Badge
             variant={
               product.status === "available"
@@ -58,32 +58,35 @@ export const ChickenCard: React.FC<ChickenCardProps> = ({
               : "ปิดการขาย"}
           </Badge>
         </div>
-
-        <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between text-xs text-gray-300">
-          <span>สไตล์: <b className="text-amber-400">{product.fightStyle}</b></span>
-          <span>นน. {product.weight}</span>
-        </div>
       </div>
 
       <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-        <div>
-          <h3 className="font-bold text-sm text-white group-hover:text-amber-400 transition-colors line-clamp-1">
+        <div className="space-y-1">
+          <h3 className="font-bold text-sm text-slate-900 group-hover:text-amber-700 transition-colors line-clamp-1">
             {product.name}
           </h3>
-          <p className="text-[11px] text-gray-400 mt-1 line-clamp-1">
-            สายเลือด: {product.bloodline} | อายุ {product.age}
+          <p className="text-xs text-slate-500 line-clamp-1">
+            สไตล์: {product.fightStyle}
           </p>
+          <div className="flex items-center gap-3 text-xs text-slate-600 pt-1">
+            <span>สายเลือด: {product.bloodline}</span>
+          </div>
+          <div className="flex items-center gap-3 text-[11px] text-slate-500">
+            <span>นน. {product.weight}</span>
+            <span>•</span>
+            <span>อายุ {product.age}</span>
+          </div>
         </div>
 
-        <div className="flex items-baseline justify-between pt-2 border-t border-gray-800">
+        <div className="flex items-baseline justify-between pt-3 border-t border-slate-100">
           <div>
-            <span className="text-[10px] text-gray-400 block">ราคาเปิดจำหน่าย</span>
-            <span className="text-base font-extrabold text-amber-400">
+            <span className="text-[11px] text-slate-500 block">ราคาเปิดจำหน่าย</span>
+            <span className="text-lg font-bold text-slate-900">
               {formatCurrency(product.price)}
             </span>
           </div>
           {product.originalPrice && (
-            <span className="text-xs text-gray-500 line-through">
+            <span className="text-xs text-slate-400 line-through">
               {formatCurrency(product.originalPrice)}
             </span>
           )}
@@ -100,22 +103,23 @@ export const ChickenCard: React.FC<ChickenCardProps> = ({
             }}
             disabled={product.status !== "available"}
           >
-            🛒 สั่งซื้อทันที
+            <Icon name="cart" size={14} />
+            <span>สั่งซื้อทันที</span>
           </Button>
           <Button
             size="sm"
-            variant="dark"
-            className="text-xs px-2.5"
+            variant="outline"
+            className="text-xs px-3"
             onClick={(e) => {
               e.stopPropagation();
               onWatchVideo?.(product);
             }}
           >
-            ▶️ คลิปเป้า
+            <Icon name="play" size={13} />
+            <span>คลิปเป้า</span>
           </Button>
         </div>
       </div>
     </div>
   );
 };
-

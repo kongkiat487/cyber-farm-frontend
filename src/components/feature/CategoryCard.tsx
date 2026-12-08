@@ -23,30 +23,29 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
   return (
     <div
       onClick={onClick}
-      className={`relative p-3.5 rounded-xl border transition-all cursor-pointer bg-[#141b2a] hover:bg-[#1a2337] hover:border-amber-400/50 ${
-        active
-          ? "border-rose-500 bg-[#1e1724] ring-1 ring-rose-500/30"
-          : "border-gray-800"
+      className={`relative p-4 rounded-xl border transition-colors cursor-pointer bg-white hover:bg-slate-50 hover:border-slate-300 ${
+        active ? "border-amber-400 bg-amber-50/40" : "border-slate-200"
       }`}
     >
       {badge && (
-        <div className="absolute top-2.5 right-2.5">
+        <div className="absolute top-3 right-3">
           <Badge variant={badgeVariant} size="sm">
             {badge}
           </Badge>
         </div>
       )}
 
-      <div className="text-2xl mb-2">{icon}</div>
-      <div className="font-bold text-sm text-white leading-snug">
+      <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center mb-3">
+        {icon}
+      </div>
+      <div className="font-semibold text-sm text-slate-900 leading-snug">
         {title}
       </div>
       {subtitle && (
-        <div className="text-[11px] text-gray-400 mt-0.5 line-clamp-1">
+        <div className="text-xs text-slate-500 mt-0.5 line-clamp-1">
           {subtitle}
         </div>
       )}
     </div>
   );
 };
-

@@ -13,13 +13,13 @@ export const Card: React.FC<CardProps> = ({
   ...props
 }) => {
   const variantStyles = {
-    default: "bg-[#141b2a] border border-gray-800 shadow-sm",
-    dark: "bg-[#121824] border border-gray-800 shadow-lg text-white",
-    bordered: "bg-transparent border border-gray-800",
+    default: "bg-white border border-slate-200",
+    dark: "bg-slate-900 border border-slate-800 text-white",
+    bordered: "bg-transparent border border-slate-200",
   }[variant];
 
   const hoverStyles = hoverable
-    ? "transition-all duration-200 hover:shadow-md hover:border-amber-500/50 cursor-pointer"
+    ? "transition-colors duration-150 hover:border-slate-300 cursor-pointer"
     : "";
 
   return (
@@ -31,4 +31,3 @@ export const Card: React.FC<CardProps> = ({
     </div>
   );
 };
-

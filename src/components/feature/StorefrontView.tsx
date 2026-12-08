@@ -14,6 +14,8 @@ import { MedicalCard } from "./MedicalCard";
 import { PedigreeSection } from "./PedigreeSection";
 import { LiveTrackingSection } from "./LiveTrackingSection";
 import { ChickenDetailModal } from "./ChickenDetailModal";
+import { Badge } from "@/components/ui/Badge";
+import { Icon } from "@/components/ui/Icon";
 
 export const StorefrontView: React.FC = () => {
   const {
@@ -57,28 +59,30 @@ export const StorefrontView: React.FC = () => {
 
       {/* SECTION 4: Live Chickens */}
       <section id="live-chickens" className="space-y-4 scroll-mt-20">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-800 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xl">🐓</span>
-              <h2 className="text-xl font-bold text-white">ไก่ชนมีชีวิตพร้อมขาย (Live Gamecocks)</h2>
-              <span className="text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded border border-amber-500/30">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-lg font-bold text-slate-900">
+                ไก่ชนมีชีวิตพร้อมขาย (Live Gamecocks)
+              </h2>
+              <Badge variant="warning" size="sm">
                 มีคลิปเตะเป้าทุกตัว
-              </span>
+              </Badge>
             </div>
-            <p className="text-xs text-gray-400 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               คัดเกรดพิเศษผ่านการเตะเป้าทดสอบเชิงชน รับประกันสายเลือดตรงปกทุกตัว
             </p>
           </div>
           <Link
             href="/chickens"
-            className="text-xs text-amber-400 hover:underline self-start sm:self-auto"
+            className="text-xs text-amber-700 hover:text-amber-800 font-semibold inline-flex items-center gap-1 self-start sm:self-auto"
           >
-            ดูไก่ชนทั้งหมด ({chickenList.length}) →
+            <span>ดูไก่ชนทั้งหมด ({chickenList.length})</span>
+            <Icon name="arrowRight" size={14} />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {chickenList.slice(0, 3).map((chicken) => (
             <ChickenCard
               key={chicken.id}
@@ -120,28 +124,30 @@ export const StorefrontView: React.FC = () => {
 
       {/* SECTION 5: Champion Egg Breeding Pairs */}
       <section id="eggs" className="space-y-4 scroll-mt-20">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-800 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xl">🥚</span>
-              <h2 className="text-xl font-bold text-white">ไข่เชื้อสายเลือดแชมป์ (Champion Pedigree Eggs)</h2>
-              <span className="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-lg font-bold text-slate-900">
+                ไข่เชื้อสายเลือดแชมป์ (Champion Pedigree Eggs)
+              </h2>
+              <Badge variant="success" size="sm">
                 รับประกันมีเชื้อ 100%
-              </span>
+              </Badge>
             </div>
-            <p className="text-xs text-gray-400 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               ผสมจากพ่อ-แม่พันธุ์เงินล้านชั้นยอด จัดส่งในกล่องโฟมกันกระแทกสุญญากาศ
             </p>
           </div>
           <Link
             href="/eggs"
-            className="text-xs text-emerald-400 hover:underline self-start sm:self-auto"
+            className="text-xs text-emerald-700 hover:text-emerald-800 font-semibold inline-flex items-center gap-1 self-start sm:self-auto"
           >
-            ดูคู่ผสมทั้งหมด ({eggList.length}) →
+            <span>ดูคู่ผสมทั้งหมด ({eggList.length})</span>
+            <Icon name="arrowRight" size={14} />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {eggList.slice(0, 3).map((egg) => (
             <EggCard key={egg.id} egg={egg} onReserve={addToCart} />
           ))}
@@ -150,21 +156,21 @@ export const StorefrontView: React.FC = () => {
 
       {/* SECTION 6: Farm Equipment & Medical */}
       <section id="medical" className="space-y-4 scroll-mt-20">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-800 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xl">💊</span>
-              <h2 className="text-xl font-bold text-white">อุปกรณ์ & เวชภัณฑ์มาตรฐานฟาร์ม (Farm Supplies)</h2>
-            </div>
-            <p className="text-xs text-gray-400 mt-1">
+            <h2 className="text-lg font-bold text-slate-900">
+              อุปกรณ์ & เวชภัณฑ์มาตรฐานฟาร์ม (Farm Supplies)
+            </h2>
+            <p className="text-xs text-slate-500 mt-1">
               ยาสมุนไพรบำรุงกำลัง วิตามิน และอุปกรณ์ฝึกซ้อมเกรดบ่อนชนมาตรฐาน
             </p>
           </div>
           <Link
             href="/equipments"
-            className="text-xs text-blue-400 hover:underline self-start sm:self-auto"
+            className="text-xs text-slate-700 hover:text-slate-900 font-semibold inline-flex items-center gap-1 self-start sm:self-auto"
           >
-            ดูเวชภัณฑ์ทั้งหมด ({medicalList.length}) →
+            <span>ดูเวชภัณฑ์ทั้งหมด ({medicalList.length})</span>
+            <Icon name="arrowRight" size={14} />
           </Link>
         </div>
 

@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
-import { TopBar } from "./TopBar";
+import React, { useState } from "react";
+import { SidebarNav } from "./SidebarNav";
 import { HeaderNav } from "./HeaderNav";
 import { Footer } from "./Footer";
+import { Icon } from "@/components/ui/Icon";
 
 export interface PageShellProps {
   children: React.ReactNode;
@@ -18,23 +19,37 @@ export const PageShell: React.FC<PageShellProps> = ({
   notificationCount = 2,
   toastMessage,
 }) => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#0b0f19] text-slate-100 font-sans selection:bg-amber-500 selection:text-black">
-      <TopBar />
-      <HeaderNav cartCount={cartCount} notificationCount={notificationCount} />
+    <div className="min-h-screen flex bg-slate-50 text-slate-900 font-sans selection:bg-amber-200 selection:text-slate-900">
+      {/* Left Sidebar Navigation */}
+      <SidebarNav
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+      />
 
-      {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-emerald-600/95 backdrop-blur-md text-white text-xs font-semibold px-4 py-3 rounded-xl border border-emerald-400/50 shadow-2xl flex items-center gap-2">
-          <span>✅</span>
-          <span>{toastMessage}</span>
-        </div>
-      )}
+      {/* Right Main Column */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        <HeaderNav
+          cartCount={cartCount}
+          notificationCount={notificationCount}
+          onOpenSidebar={() => setMobileMenuOpen(true)}
+        />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10 pb-16">
-        {children}
-      </main>
+        {toastMessage && (
+          <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl border border-slate-700 shadow-lg flex items-center gap-2">
+            <Icon name="check" size={15} className="text-emerald-400" />
+            <span>{toastMessage}</span>
+          </div>
+        )}
 
-      <Footer />
+        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8 pb-14">
+          {children}
+        </main>
+
+        <Footer />
+      </div>
     </div>
   );
 };

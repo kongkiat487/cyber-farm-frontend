@@ -46,10 +46,10 @@ export const Modal: React.FC<ModalProps> = ({
   }[maxWidth];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50">
       <div className="fixed inset-0" onClick={onClose} />
       <div
-        className={`relative w-full ${maxWidthClass} bg-white text-gray-900 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] z-10 ${className}`}
+        className={`relative w-full ${maxWidthClass} bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-lg overflow-hidden flex flex-col max-h-[92vh] z-10 ${className}`}
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <div className="flex items-center gap-3">

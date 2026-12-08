@@ -4,6 +4,7 @@ import { AuctionCardItem } from "@/type/farmType";
 import { formatCurrency, formatNumber } from "@/utils/formatNumber";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
+import { Icon } from "@/components/ui/Icon";
 
 export interface AuctionCardProps {
   code: string;
@@ -37,86 +38,84 @@ export const AuctionCard: React.FC<AuctionCardProps> = ({
   onWatchVideo,
 }) => {
   return (
-    <div className="rounded-xl overflow-hidden bg-[#121824] border border-gray-800 shadow-lg flex flex-col group hover:border-rose-500/40 transition-all text-white">
-      {/* Top Banner */}
-      <div className="bg-gradient-to-r from-amber-600 via-rose-600 to-amber-700 px-3.5 py-1.5 flex items-center justify-between text-[11px] font-semibold text-white">
-        <span className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-          ห้องประมูลสด (Live Auction)
+    <div className="rounded-xl overflow-hidden bg-white border border-slate-200 flex flex-col group hover:border-slate-300 transition-colors text-slate-900">
+      {/* Top Banner (Solid Flat) */}
+      <div className="bg-slate-900 px-4 py-2 flex items-center justify-between text-xs font-medium text-white">
+        <span className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-rose-500" />
+          <span>ห้องประมูลสด</span>
         </span>
-        <span>{code}</span>
+        <span className="font-mono text-slate-300">{code}</span>
       </div>
 
       {/* Media Box */}
-      <div className="relative h-56 bg-gray-900 overflow-hidden">
+      <div className="relative h-52 bg-slate-100 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={imageUrl}
           alt={title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
-        {/* Top Badges */}
-        <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+        <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           {memberOnly && (
-            <Badge variant="dark" size="sm">
-              🔒 สิทธิพิเศษเฉพาะ Member
-            </Badge>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/95 text-slate-800 border border-slate-200 text-[11px] font-medium">
+              <Icon name="lock" size={11} />
+              <span>เฉพาะ Member</span>
+            </span>
           )}
         </div>
 
-        <div className="absolute top-2.5 right-2.5">
-          <Badge variant="danger" size="sm">
-            ⏱️ เหลือ {countdown}
+        <div className="absolute top-3 right-3">
+          <Badge variant="danger" size="sm" className="bg-white/95">
+            เหลือ {countdown}
           </Badge>
-        </div>
-
-        {/* Bottom specs overlay */}
-        <div className="absolute bottom-2.5 left-3 right-3 text-xs flex justify-between items-end">
-          <div>
-            <div className="text-[11px] text-gray-300">สายเลือด: {bloodline}</div>
-            <div className="text-[11px] text-gray-400">
-              น้ำหนัก: {weight} | อายุ: {age}
-            </div>
-          </div>
-          <div className="text-right">
-            <span className="text-[10px] text-gray-400">เคาะแล้ว</span>
-            <div className="text-amber-400 font-bold">{formatNumber(bidsCount)} ครั้ง</div>
-          </div>
         </div>
       </div>
 
       {/* Details & Bidding panel */}
-      <div className="p-4 flex-1 flex flex-col justify-between gap-3 bg-[#131b2b]">
-        <h3 className="font-bold text-sm text-white line-clamp-1 group-hover:text-amber-400 transition-colors">
-          {title}
-        </h3>
+      <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+        <div className="space-y-1">
+          <h3 className="font-bold text-sm text-slate-900 line-clamp-1 group-hover:text-amber-700 transition-colors">
+            {title}
+          </h3>
+          <div className="text-xs text-slate-500">สายเลือด: {bloodline}</div>
+          <div className="text-[11px] text-slate-500 flex items-center justify-between">
+            <span>น้ำหนัก {weight} • อายุ {age}</span>
+            <span className="font-semibold text-slate-700">
+              เคาะแล้ว {formatNumber(bidsCount)} ครั้ง
+            </span>
+          </div>
+        </div>
 
-        <div className="flex items-center justify-between bg-black/40 p-2.5 rounded-lg border border-gray-800">
+        <div className="flex items-center justify-between bg-slate-50 p-3 rounded-lg border border-slate-200">
           <div>
-            <div className="text-[10px] text-gray-400">ราคาปัจจุบัน</div>
-            <div className="text-lg font-extrabold text-amber-400">
+            <div className="text-[11px] text-slate-500">ราคาปัจจุบัน</div>
+            <div className="text-lg font-bold text-amber-700">
               {formatCurrency(currentBid)}
             </div>
           </div>
           <div className="text-right">
-            <div className="text-[10px] text-gray-400">ราคาเปิด</div>
-            <div className="text-xs text-gray-300">{formatCurrency(initialPrice)}</div>
+            <div className="text-[11px] text-slate-500">ราคาเปิด</div>
+            <div className="text-xs font-medium text-slate-700">
+              {formatCurrency(initialPrice)}
+            </div>
           </div>
         </div>
 
-        {/* Bid Actions */}
         <div className="flex items-center gap-2 pt-1">
           <Button
             onClick={onBid}
-            className="flex-1 bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-bold"
+            variant="amber"
+            className="flex-1 font-semibold"
             size="sm"
           >
-            🔨 เคาะสู้ราคา (+500)
+            <Icon name="gavel" size={14} />
+            <span>เคาะสู้ราคา (+500)</span>
           </Button>
-          <Button onClick={onWatchVideo} variant="dark" size="sm">
-            ดูวิดีโอ
+          <Button onClick={onWatchVideo} variant="outline" size="sm">
+            <Icon name="play" size={13} />
+            <span>ดูวิดีโอ</span>
           </Button>
         </div>
       </div>
@@ -128,26 +127,29 @@ export const LiveAuctionSection: React.FC<{ auctions?: AuctionCardItem[] }> = ({
   auctions = [],
 }) => {
   return (
-    <div className="rounded-2xl bg-gradient-to-b from-[#351016] via-[#1a121d] to-[#0f1422] border border-rose-900/40 p-5 sm:p-6 text-white space-y-5 shadow-2xl">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-rose-900/30 pb-4">
+    <div className="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 text-slate-900 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping" />
-            <span className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-              <span>ห้องประมูลสดออนไลน์ (Live Auction - สิทธิ์เฉพาะ Member)</span>
-            </span>
+            <span className="w-2 h-2 rounded-full bg-rose-600" />
+            <h2 className="text-lg font-bold tracking-tight text-slate-900">
+              ห้องประมูลสดออนไลน์ (Live Auction)
+            </h2>
+            <Badge variant="danger" size="sm">
+              เฉพาะ Member
+            </Badge>
           </div>
-          <p className="text-xs text-rose-200/80 mt-1">
-            เปิดประมูลสายพันธุ์ระดับท็อปฟาร์ม ผู้ใช้ทั่วไปดูได้แต่ต้องเป็น Member ถึงจะร่วมเคาะราคาได้
+          <p className="text-xs text-slate-500 mt-1">
+            เปิดประมูลสายพันธุ์ระดับท็อปฟาร์ม ผู้ใช้ทั่วไปดูได้แต่ต้องเป็นสมาชิกจึงจะเคาะราคาได้
           </p>
         </div>
 
         <Link
           href="/auctions"
-          className="self-start sm:self-center flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-700/80 hover:bg-rose-600 text-xs font-semibold transition-all"
+          className="self-start sm:self-center inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition-colors"
         >
-          <span>เข้าสู่ห้องประมูลเต็มรูปแบบ</span>
-          <span>→</span>
+          <span>เข้าสู่ห้องประมูลทั้งหมด</span>
+          <Icon name="arrowRight" size={14} />
         </Link>
       </div>
 
@@ -173,4 +175,3 @@ export const LiveAuctionSection: React.FC<{ auctions?: AuctionCardItem[] }> = ({
     </div>
   );
 };
-

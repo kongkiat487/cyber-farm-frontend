@@ -21,4 +21,5 @@ export * from "./EggsPageView";
 export * from "./EquipmentsPageView";
 export * from "./AuctionsPageView";
 export * from "./LiveStreamPageView";
+export * from "./ReceiptModal";
 export * from "./StorefrontView";

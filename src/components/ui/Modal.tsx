@@ -8,7 +8,7 @@ export interface ModalProps {
   onShare?: () => void;
   children: React.ReactNode;
   footer?: React.ReactNode;
-  maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl" | "4xl";
+  maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl" | "4xl" | "5xl";
   className?: string;
 }
 
@@ -43,15 +43,16 @@ export const Modal: React.FC<ModalProps> = ({
     xl: "max-w-xl",
     "2xl": "max-w-2xl",
     "4xl": "max-w-4xl",
+    "5xl": "max-w-5xl",
   }[maxWidth];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50">
-      <div className="fixed inset-0" onClick={onClose} />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 print:static print:inset-auto print:block print:bg-transparent print:p-0">
+      <div className="fixed inset-0 print:hidden" onClick={onClose} />
       <div
-        className={`relative w-full ${maxWidthClass} bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-lg overflow-hidden flex flex-col max-h-[92vh] z-10 ${className}`}
+        className={`relative w-full ${maxWidthClass} bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-lg overflow-hidden flex flex-col max-h-[92vh] z-10 print:max-w-none print:max-h-none print:overflow-visible print:border-0 print:shadow-none print:rounded-none ${className}`}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 print:hidden">
           <div className="flex items-center gap-3">
             {headerBadge}
             {typeof title === "string" ? (
@@ -109,10 +110,10 @@ export const Modal: React.FC<ModalProps> = ({
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto">{children}</div>
+        <div className="flex-1 overflow-y-auto print:overflow-visible">{children}</div>
 
         {footer && (
-          <div className="px-6 py-4 bg-gray-50/80 border-t border-gray-100 flex items-center justify-between gap-4">
+          <div className="px-6 py-4 bg-gray-50/80 border-t border-gray-100 flex items-center justify-between gap-4 print:hidden">
             {footer}
           </div>
         )}

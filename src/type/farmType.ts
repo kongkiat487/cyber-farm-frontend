@@ -139,6 +139,33 @@ export interface TrackingOrder {
   vanTemp: string;
 }
 
+export interface ReceiptItem {
+  id: string;
+  code: string;
+  name: string;
+  categoryLabel: string;
+  quantity: number;
+  unitPrice: number;
+}
+
+export interface ReceiptOrder {
+  receiptNo: string;
+  orderRef: string;
+  trackingId?: string;
+  issuedAt: string;
+  status: "paid" | "deposit" | "pending";
+  paymentMethod: string;
+  customerName: string;
+  customerPhone: string;
+  customerAddress: string;
+  memberCode: string;
+  items: ReceiptItem[];
+  shippingFee: number;
+  discountAmount: number;
+  depositPaid?: number;
+  note?: string;
+}
+
 export interface ApiResponse<T = unknown> {
   success: boolean;
   data: T;

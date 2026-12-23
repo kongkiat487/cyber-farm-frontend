@@ -30,11 +30,13 @@ const utilityNavItems: SidebarNavItem[] = [
 export interface SidebarNavProps {
   isOpen?: boolean;
   onClose?: () => void;
+  onOpenReceipts?: () => void;
 }
 
 export const SidebarNav: React.FC<SidebarNavProps> = ({
   isOpen = false,
   onClose,
+  onOpenReceipts,
 }) => {
   const pathname = usePathname();
 
@@ -118,6 +120,23 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
             บริการและตรวจสอบ
           </div>
           <nav className="space-y-1" aria-label="บริการและตรวจสอบ">
+            <button
+              type="button"
+              onClick={() => {
+                onClose?.();
+                onOpenReceipts?.();
+              }}
+              className="w-full group flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium cursor-pointer"
+            >
+              <span className="flex items-center gap-3">
+                <Icon
+                  name="receipt"
+                  size={18}
+                  className="text-slate-400 group-hover:text-slate-700"
+                />
+                <span>บิลและใบเสร็จ</span>
+              </span>
+            </button>
             {utilityNavItems.map(renderLink)}
           </nav>
         </div>
@@ -152,7 +171,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
   return (
     <>
       {/* Desktop Sticky Sidebar */}
-      <aside className="hidden lg:block sticky top-0 h-screen shrink-0 z-30">
+      <aside className="hidden lg:block sticky top-0 h-screen shrink-0 z-30 print:hidden">
         {sidebarBody}
       </aside>
 

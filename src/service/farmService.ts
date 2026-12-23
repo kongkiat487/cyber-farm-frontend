@@ -6,7 +6,9 @@ import {
   TrackingOrder,
   LiveStreamItem,
   LiveTicketPass,
+  ReceiptOrder,
 } from "@/type/farmType";
+import { UserProfile } from "@/type/authType";
 
 // Mock Data Source - Data Access Layer
 const mockChickens: ChickenProduct[] = [
@@ -366,6 +368,220 @@ const mockTrackings: Record<string, TrackingOrder> = {
   },
 };
 
+const mockReceipts: ReceiptOrder[] = [
+  {
+    receiptNo: "INV-2026-0890",
+    orderRef: "ORD-8902",
+    trackingId: "CY-8801",
+    issuedAt: "17 ธ.ค. 2569 • 10:15 น.",
+    status: "paid",
+    paymentMethod: "PromptPay QR (ธนาคารกสิกรไทย)",
+    customerName: "สมาชิก Cyber Gamecock",
+    customerPhone: "086-777-7777",
+    customerAddress: "55/9 ถ.พหลโยธิน แขวงจตุจักร เขตจตุจักร กทม. 10900",
+    memberCode: "CF-MEM99",
+    items: [
+      {
+        id: "ri-0a",
+        code: "CF-101",
+        name: "เจ้าเสือดำ แข้งหน้าถี่ ปากไว (พร้อมใบรับรอง DNA)",
+        categoryLabel: "ไก่ชนมีชีวิต",
+        quantity: 1,
+        unitPrice: 35000,
+      },
+    ],
+    shippingFee: 1200,
+    discountAmount: 1750,
+    note: "จัดส่งรถตู้ควบคุมอุณหภูมิถึงปลายทางเรียบร้อยแล้ว",
+  },
+  {
+    receiptNo: "INV-2026-0885",
+    orderRef: "ORD-8854",
+    issuedAt: "16 ธ.ค. 2569 • 16:30 น.",
+    status: "pending",
+    paymentMethod: "รอการชำระเงิน (PromptPay QR)",
+    customerName: "สมาชิก Cyber Gamecock",
+    customerPhone: "086-777-7777",
+    customerAddress: "55/9 ถ.พหลโยธิน แขวงจตุจักร เขตจตุจักร กทม. 10900",
+    memberCode: "CF-MEM99",
+    items: [
+      {
+        id: "ri-0b",
+        code: "MED-01",
+        name: "สมุนไพรบำรุงกำลัง ไซเบอร์ เพาเวอร์ (100 เม็ด)",
+        categoryLabel: "บำรุงกำลัง",
+        quantity: 2,
+        unitPrice: 450,
+      },
+      {
+        id: "ri-0c",
+        code: "MED-04",
+        name: "วิตามินเข้มข้น แคลเซียมเสริมสร้างกระดูกและเดือย",
+        categoryLabel: "วิตามิน",
+        quantity: 1,
+        unitPrice: 390,
+      },
+    ],
+    shippingFee: 60,
+    discountAmount: 0,
+    note: "รอตรวจสอบยอดโอนเพื่อจัดส่งพัสดุด่วน",
+  },
+  {
+    receiptNo: "INV-2026-0881",
+    orderRef: "ORD-8801",
+    trackingId: "CY-8801",
+    issuedAt: "17 ธ.ค. 2569 • 09:42 น.",
+    status: "deposit",
+    paymentMethod: "PromptPay QR (ธนาคารกสิกรไทย)",
+    customerName: "คุณสมศักดิ์ ส.ไก่ชน",
+    customerPhone: "089-456-7890",
+    customerAddress: "142/8 ม.4 ต.บ้านสวน อ.เมือง จ.ชลบุรี 20000",
+    memberCode: "CF-VIP99",
+    items: [
+      {
+        id: "ri-1",
+        code: "#CF-881",
+        name: "เจ้าพายุสายฟ้า (พม่ารำวงลูกผสม + ใบ DNA 3 รุ่น)",
+        categoryLabel: "ไก่ชนมีชีวิต",
+        quantity: 1,
+        unitPrice: 35000,
+      },
+      {
+        id: "ri-2",
+        code: "MED-01",
+        name: "สมุนไพรบำรุงกำลัง ไซเบอร์ เพาเวอร์ (100 เม็ด)",
+        categoryLabel: "เวชภัณฑ์",
+        quantity: 2,
+        unitPrice: 450,
+      },
+    ],
+    shippingFee: 1200,
+    discountAmount: 1795,
+    depositPaid: 10591,
+    note: "จัดส่งด้วยรถตู้ควบคุมอุณหภูมิ 25.4 °C แจ้งทะเบียนรถและเบอร์คนขับก่อนออกเดินทาง",
+  },
+  {
+    receiptNo: "INV-2026-0860",
+    orderRef: "ORD-8601",
+    issuedAt: "10 ธ.ค. 2569 • 11:20 น.",
+    status: "paid",
+    paymentMethod: "โอนผ่านบัญชีธนาคาร (กสิกรไทย)",
+    customerName: "คุณสมศักดิ์ ส.ไก่ชน",
+    customerPhone: "089-456-7890",
+    customerAddress: "142/8 ม.4 ต.บ้านสวน อ.เมือง จ.ชลบุรี 20000",
+    memberCode: "CF-VIP99",
+    items: [
+      {
+        id: "ri-2b",
+        code: "MED-06",
+        name: "สังเวียนฝึกซ้อมพับเก็บได้ มาตรฐาน 3.2 เมตร",
+        categoryLabel: "อุปกรณ์ฝึกซ้อม",
+        quantity: 1,
+        unitPrice: 1850,
+      },
+    ],
+    shippingFee: 150,
+    discountAmount: 93,
+    note: "จัดส่งเรียบร้อยแล้ว",
+  },
+  {
+    receiptNo: "INV-2026-0874",
+    orderRef: "ORD-8742",
+    trackingId: "CY-8802",
+    issuedAt: "15 ธ.ค. 2569 • 14:15 น.",
+    status: "paid",
+    paymentMethod: "โอนผ่านบัญชีธนาคาร (ไทยพาณิชย์)",
+    customerName: "คุณประพันธ์ ซุ้มพยัคฆ์อีสาน",
+    customerPhone: "081-234-9988",
+    customerAddress: "88/12 ถ.มิตรภาพ ต.ในเมือง อ.เมือง จ.ขอนแก่น 40000",
+    memberCode: "CF-MEM412",
+    items: [
+      {
+        id: "ri-3",
+        code: "PAIR-YOK-99",
+        name: "ไข่เชื้อคู่ผสมเงินล้าน: พ่อหยกคีรี X แม่กุหลาบทอง (ชุด 3 ฟอง)",
+        categoryLabel: "ไข่เชื้อพร้อมเพาะ",
+        quantity: 3,
+        unitPrice: 3500,
+      },
+      {
+        id: "ri-4",
+        code: "MED-03",
+        name: "นวมครอบเดือยอย่างดี หนังแท้เกรดฟาร์มแข่ง",
+        categoryLabel: "อุปกรณ์ฝึกซ้อม",
+        quantity: 2,
+        unitPrice: 290,
+      },
+    ],
+    shippingFee: 250,
+    discountAmount: 554,
+    note: "ส่องตรวจเชื้อแล้ว 100% แพ็กกล่องโฟมสุญญากาศกันกระแทก",
+  },
+  {
+    receiptNo: "INV-2026-0852",
+    orderRef: "ORD-8520",
+    issuedAt: "08 ธ.ค. 2569 • 15:40 น.",
+    status: "paid",
+    paymentMethod: "โอนผ่านบัญชีธนาคาร (ไทยพาณิชย์)",
+    customerName: "คุณประพันธ์ ซุ้มพยัคฆ์อีสาน",
+    customerPhone: "081-234-9988",
+    customerAddress: "88/12 ถ.มิตรภาพ ต.ในเมือง อ.เมือง จ.ขอนแก่น 40000",
+    memberCode: "CF-MEM412",
+    items: [
+      {
+        id: "ri-4b",
+        code: "MED-05",
+        name: "ยาหยอดตาสูตรฟาร์ม ลดอาการตาอักเสบ-ตาปิด",
+        categoryLabel: "รักษาแผล",
+        quantity: 2,
+        unitPrice: 240,
+      },
+      {
+        id: "ri-4c",
+        code: "MED-02",
+        name: "สเปรย์ห้ามเลือด & สมานแผลสด สูตรนาโนแคร์",
+        categoryLabel: "รักษาแผล",
+        quantity: 1,
+        unitPrice: 320,
+      },
+    ],
+    shippingFee: 60,
+    discountAmount: 40,
+  },
+  {
+    receiptNo: "INV-2026-0869",
+    orderRef: "ORD-8690",
+    issuedAt: "14 ธ.ค. 2569 • 18:05 น.",
+    status: "pending",
+    paymentMethod: "รอการชำระเงิน (PromptPay QR)",
+    customerName: "คุณวิชัย กิตติพงศ์",
+    customerPhone: "086-555-3321",
+    customerAddress: "29 ซ.สุขสวัสดิ์ 14 แขวงจอมทอง เขตจอมทอง กทม. 10150",
+    memberCode: "CF-MEM108",
+    items: [
+      {
+        id: "ri-5",
+        code: "PASS-VIP",
+        name: "บัตร VIP Member รายเดือน (All-Access Live & Replay)",
+        categoryLabel: "บัตรรับชมถ่ายทอดสด",
+        quantity: 1,
+        unitPrice: 590,
+      },
+      {
+        id: "ri-6",
+        code: "MED-04",
+        name: "วิตามินเข้มข้น แคลเซียมเสริมสร้างกระดูกและเดือย",
+        categoryLabel: "วิตามิน",
+        quantity: 1,
+        unitPrice: 390,
+      },
+    ],
+    shippingFee: 60,
+    discountAmount: 0,
+    note: "กรุณาชำระภายใน 24 ชั่วโมงเพื่อเปิดใช้งานสิทธิ์บัตร VIP ทันที",
+  },
+];
+
 export const farmService = {
   async getChickenList(): Promise<ChickenProduct[]> {
     return Promise.resolve(mockChickens);
@@ -394,6 +610,23 @@ export const farmService = {
   async getTrackingById(id: string): Promise<TrackingOrder | null> {
     const formattedId = id.trim().toUpperCase();
     return Promise.resolve(mockTrackings[formattedId] || null);
+  },
+
+  async getReceiptList(user?: UserProfile | null): Promise<ReceiptOrder[]> {
+    // Enforce authorization boundary: guests cannot fetch bills, members only receive their own bills,
+    // and only admin can view all customers' bills. (Replace with authenticated backend API later.)
+    if (!user) {
+      return Promise.resolve([]);
+    }
+    if (user.role === "admin") {
+      return Promise.resolve(mockReceipts);
+    }
+    const ownReceipts = mockReceipts.filter(
+      (receipt) =>
+        (user.memberCode && receipt.memberCode === user.memberCode) ||
+        (user.phone && receipt.customerPhone === user.phone)
+    );
+    return Promise.resolve(ownReceipts);
   },
 };
 

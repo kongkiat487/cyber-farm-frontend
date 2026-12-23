@@ -19,12 +19,14 @@ export interface HeaderNavProps {
   cartCount?: number;
   notificationCount?: number;
   onOpenSidebar?: () => void;
+  onOpenReceipts?: () => void;
 }
 
 export const HeaderNav: React.FC<HeaderNavProps> = ({
   cartCount,
   notificationCount = 2,
   onOpenSidebar,
+  onOpenReceipts,
 }) => {
   const pathname = usePathname();
   const { cartCount: sharedCartCount } = useCart();
@@ -32,7 +34,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
   const pageTitle = ROUTE_TITLES[pathname] || "CYBER GAMECOCK";
 
   return (
-    <header className="w-full h-16 bg-white border-b border-slate-200 sticky top-0 z-30 shrink-0">
+    <header className="w-full h-16 bg-white border-b border-slate-200 sticky top-0 z-30 shrink-0 print:hidden">
       <div className="h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* Left: Mobile Drawer Button + Page Context */}
         <div className="flex items-center gap-3 min-w-0">
@@ -67,7 +69,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
 
           <button
             type="button"
-            onClick={() => alert("ระบบดูใบเสร็จอิเล็กทรอนิกส์จะแสดงรายการคำสั่งซื้อของคุณหลังเข้าสู่ระบบ")}
+            onClick={onOpenReceipts}
             className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium transition-colors cursor-pointer"
           >
             <Icon name="receipt" size={15} className="text-slate-500" />

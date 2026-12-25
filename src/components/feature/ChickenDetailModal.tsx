@@ -5,6 +5,7 @@ import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { useChickenDetail } from "@/hook/useChickenDetail";
+import { useCart } from "@/hook/useCart";
 import { formatNumber } from "@/utils/formatNumber";
 import { PedigreeSection } from "@/components/feature/PedigreeSection";
 
@@ -16,6 +17,7 @@ export const ChickenDetailModal: React.FC<ChickenDetailModalProps> = ({
   detailHook,
 }) => {
   const defaultHook = useChickenDetail();
+  const { addItem, buyNow } = useCart();
   const {
     chicken,
     isOpen,
@@ -65,9 +67,56 @@ export const ChickenDetailModal: React.FC<ChickenDetailModalProps> = ({
                 มีผู้จองแล้ว (กำลังรอชำระ)
               </div>
             ) : chicken.status === "available" ? (
-              <Button variant="amber" size="md" className="font-semibold text-sm px-6">
-                จองทันที (มัดจำ ฿{formatNumber(depositAmount)})
-              </Button>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="md"
+                  className="font-semibold text-xs sm:text-sm px-4"
+                  onClick={(e) => {
+                    const modalEl = e.currentTarget.closest(".rounded-2xl") as HTMLElement | null;
+                    addItem(
+                      {
+                        id: chicken.id,
+                        code: chicken.code,
+                        name: chicken.name,
+                        categoryLabel: "ไก่ชนมีชีวิต",
+                        itemType: "chicken",
+                        unitPrice: chicken.price,
+                        imageUrl: chicken.images[0],
+                        subtitle: `${chicken.breedType} • นน. ${chicken.weight}`,
+                        isDepositEligible: true,
+                      },
+                      1,
+                      modalEl || e.currentTarget
+                    );
+                    closeDetail();
+                  }}
+                >
+                  <Icon name="cart" size={14} />
+                  <span>เพิ่มลงตะกร้า</span>
+                </Button>
+                <Button
+                  variant="amber"
+                  size="md"
+                  className="font-semibold text-xs sm:text-sm px-5"
+                  onClick={() => {
+                    buyNow({
+                      id: chicken.id,
+                      code: chicken.code,
+                      name: chicken.name,
+                      categoryLabel: "ไก่ชนมีชีวิต",
+                      itemType: "chicken",
+                      unitPrice: chicken.price,
+                      imageUrl: chicken.images[0],
+                      subtitle: `${chicken.breedType} • นน. ${chicken.weight}`,
+                      isDepositEligible: true,
+                    });
+                    closeDetail();
+                  }}
+                >
+                  ซื้อเลย (มัดจำ ฿{formatNumber(depositAmount)})
+                </Button>
+              </div>
             ) : (
               <div className="px-4 py-2 bg-slate-100 text-slate-500 rounded-lg text-xs sm:text-sm font-medium">
                 ปิดการขายแล้ว
@@ -256,7 +305,21 @@ export const ChickenDetailModal: React.FC<ChickenDetailModalProps> = ({
 
         {activeTab === "pedigree" && (
           <div className="py-2">
-            <PedigreeSection />
+            <PedigreeSection
+              pedigree={
+                chicken.pedigree ?? {
+                  id: `ped-${chicken.id}`,
+                  cockName: `${chicken.name} (${chicken.code})`,
+                  generation: `สายพันธุ์ ${chicken.breedType} (F3 Pedigree)`,
+                  father: "พยัคฆ์พันล้าน (แชมป์ 4.4M)",
+                  mother: "แม่ดาวประกายพรึก (ธิดาหยกคีรี)",
+                  grandfather: "เจ้าหยกคีรี (ยอดสถิติไร้พ่าย)",
+                  grandmother: "แม่นวลจันทร์ (สายยอดมงคล)",
+                  championships: chicken.tags.slice(0, 3),
+                  dnaVerified: true,
+                }
+              }
+            />
           </div>
         )}
 

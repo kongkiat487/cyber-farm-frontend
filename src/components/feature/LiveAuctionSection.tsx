@@ -1,7 +1,10 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { AuctionCardItem } from "@/type/farmType";
 import { formatCurrency, formatNumber } from "@/utils/formatNumber";
+import { toast } from "@/utils/toast";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
@@ -167,8 +170,8 @@ export const LiveAuctionSection: React.FC<{ auctions?: AuctionCardItem[] }> = ({
             age={item.age}
             imageUrl={item.imageUrl}
             bidsCount={item.bidsCount}
-            onBid={() => alert(`เคาะประมูล ${item.code} เรียบร้อย`)}
-            onWatchVideo={() => alert(`ดูวิดีโอ ${item.title}`)}
+            onBid={() => toast.success(`เคาะประมูล ${item.code} เรียบร้อย`, "เสนอราคาสำเร็จ")}
+            onWatchVideo={() => toast.info(`กำลังเปิดวิดีโอ ${item.title}`)}
           />
         ))}
       </div>

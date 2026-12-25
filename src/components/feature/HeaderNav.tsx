@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/hook/useCart";
 import { Icon } from "@/components/ui/Icon";
+import { CART_LANDED_EVENT } from "@/utils/flyToCart";
 
 const ROUTE_TITLES: Record<string, string> = {
   "/": "ภาพรวมตลาดกลางฟาร์ม",
@@ -13,6 +14,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/equipments": "อุปกรณ์ & เวชภัณฑ์มาตรฐานฟาร์ม",
   "/auctions": "ห้องประมูลสดออนไลน์",
   "/live": "ถ่ายทอดสดสนามชน & คลิปเตะเป้า",
+  "/cart": "ตะกร้าสินค้าและการสั่งซื้อ",
 };
 
 export interface HeaderNavProps {
@@ -32,6 +34,23 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
   const { cartCount: sharedCartCount } = useCart();
   const displayCartCount = cartCount ?? sharedCartCount;
   const pageTitle = ROUTE_TITLES[pathname] || "CYBER GAMECOCK";
+  const [cartPop, setCartPop] = useState(false);
+
+  useEffect(() => {
+    let resetTimer: number | undefined;
+    const handleLanded = () => {
+      setCartPop(true);
+      if (resetTimer) window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        setCartPop(false);
+      }, 320);
+    };
+    window.addEventListener(CART_LANDED_EVENT, handleLanded);
+    return () => {
+      window.removeEventListener(CART_LANDED_EVENT, handleLanded);
+      if (resetTimer) window.clearTimeout(resetTimer);
+    };
+  }, []);
 
   return (
     <header className="w-full h-16 bg-white border-b border-slate-200 sticky top-0 z-30 shrink-0 print:hidden">
@@ -58,22 +77,24 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
         </div>
 
         {/* Right: Clean Utility Actions */}
-        <div className="flex items-center gap-2 text-xs shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 text-xs shrink-0">
           <Link
             href="/#tracking"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium transition-colors"
+            aria-label="ติดตามขนส่ง"
+            className="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium transition-colors"
           >
-            <Icon name="truck" size={15} className="text-slate-500" />
-            <span>ติดตามขนส่ง</span>
+            <Icon name="truck" size={16} className="text-slate-500" />
+            <span className="hidden sm:inline">ติดตามขนส่ง</span>
           </Link>
 
           <button
             type="button"
             onClick={onOpenReceipts}
-            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium transition-colors cursor-pointer"
+            aria-label="ใบเสร็จ"
+            className="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium transition-colors cursor-pointer"
           >
-            <Icon name="receipt" size={15} className="text-slate-500" />
-            <span>ใบเสร็จ</span>
+            <Icon name="receipt" size={16} className="text-slate-500" />
+            <span className="hidden md:inline">ใบเสร็จ</span>
           </button>
 
           <button
@@ -89,16 +110,24 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
             )}
           </button>
 
-          <button
-            type="button"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold transition-colors cursor-pointer"
+          <Link
+            href="/cart"
+            data-cart-target="true"
+            aria-label="ตะกร้าสินค้า"
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg font-semibold transition-all duration-200 ${
+              cartPop ? "scale-110 ring-2 ring-amber-400" : "scale-100"
+            } ${
+              pathname === "/cart"
+                ? "bg-amber-600 text-white"
+                : "bg-slate-900 hover:bg-slate-800 text-white"
+            }`}
           >
             <Icon name="cart" size={15} />
-            <span>ตะกร้า</span>
-            <span className="ml-0.5 bg-amber-600 text-white px-1.5 py-0.5 rounded text-[10px] font-bold leading-none">
+            <span className="hidden sm:inline">ตะกร้า</span>
+            <span className="bg-amber-600 text-white px-1.5 py-0.5 rounded text-[10px] font-bold leading-none border border-white/20">
               {displayCartCount}
             </span>
-          </button>
+          </Link>
 
           <Link
             href="/login"

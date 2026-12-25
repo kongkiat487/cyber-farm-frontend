@@ -10,6 +10,7 @@ import { PageShell } from "./PageShell";
 import { AuctionCard } from "./LiveAuctionSection";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
+import { toast } from "@/utils/toast";
 
 type AuctionStatusFilter = "all" | AuctionCardItem["status"];
 
@@ -59,7 +60,9 @@ export const AuctionsPageView: React.FC = () => {
 
   const handlePlaceBid = (item: AuctionCardItem) => {
     if (item.status !== "live") {
-      setBidNotice(`รายการ ${item.code} ยังไม่เปิดให้เคาะราคาในขณะนี้`);
+      const msg = `รายการ ${item.code} ยังไม่เปิดให้เคาะราคาในขณะนี้`;
+      setBidNotice(msg);
+      toast.warning(msg);
       return;
     }
 
@@ -83,7 +86,9 @@ export const AuctionsPageView: React.FC = () => {
       ...prev.slice(0, 7),
     ]);
 
-    setBidNotice(`เคาะราคา ${item.code} สำเร็จที่ ${formatCurrency(nextBid)}`);
+    const successMsg = `เคาะราคา ${item.code} สำเร็จที่ ${formatCurrency(nextBid)}`;
+    setBidNotice(successMsg);
+    toast.success(successMsg, "เสนอราคาสำเร็จ");
   };
 
   return (
@@ -194,7 +199,7 @@ export const AuctionsPageView: React.FC = () => {
                   imageUrl={item.imageUrl}
                   bidsCount={item.bidsCount}
                   onBid={() => handlePlaceBid(item)}
-                  onWatchVideo={() => alert(`กำลังเปิดวิดีโอคลิปเตะเป้าของ ${item.title}`)}
+                  onWatchVideo={() => toast.info(`กำลังเปิดวิดีโอคลิปเตะเป้าของ ${item.title}`)}
                 />
               ))}
             </div>

@@ -5,7 +5,6 @@ import { SidebarNav } from "./SidebarNav";
 import { HeaderNav } from "./HeaderNav";
 import { Footer } from "./Footer";
 import { ReceiptModal } from "./ReceiptModal";
-import { Icon } from "@/components/ui/Icon";
 
 export interface PageShellProps {
   children: React.ReactNode;
@@ -18,7 +17,6 @@ export const PageShell: React.FC<PageShellProps> = ({
   children,
   cartCount,
   notificationCount = 2,
-  toastMessage,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [receiptModalOpen, setReceiptModalOpen] = useState(false);
@@ -29,7 +27,6 @@ export const PageShell: React.FC<PageShellProps> = ({
       <SidebarNav
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
-        onOpenReceipts={() => setReceiptModalOpen(true)}
       />
 
       {/* Right Main Column */}
@@ -40,13 +37,6 @@ export const PageShell: React.FC<PageShellProps> = ({
           onOpenSidebar={() => setMobileMenuOpen(true)}
           onOpenReceipts={() => setReceiptModalOpen(true)}
         />
-
-        {toastMessage && (
-          <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl border border-slate-700 shadow-lg flex items-center gap-2 print:hidden">
-            <Icon name="check" size={15} className="text-emerald-400" />
-            <span>{toastMessage}</span>
-          </div>
-        )}
 
         <main
           className={`flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8 pb-14 ${

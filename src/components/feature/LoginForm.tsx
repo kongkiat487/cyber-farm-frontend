@@ -6,6 +6,7 @@ import { useLogin } from "@/hook/useLogin";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Icon } from "@/components/ui/Icon";
+import { toast } from "@/utils/toast";
 
 export const LoginForm: React.FC = () => {
   const {
@@ -53,7 +54,7 @@ export const LoginForm: React.FC = () => {
             <label className="text-xs font-medium text-slate-700">รหัสผ่าน</label>
             <button
               type="button"
-              onClick={() => alert("ระบบกู้คืนรหัสผ่านจะเปิดให้บริการในเฟสถัดไป")}
+              onClick={() => toast.info("ระบบกู้คืนรหัสผ่านจะเปิดให้บริการในเฟสถัดไป")}
               className="text-xs text-amber-700 hover:underline cursor-pointer"
             >
               ลืมรหัสผ่าน?

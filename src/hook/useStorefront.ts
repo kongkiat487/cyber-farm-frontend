@@ -11,7 +11,7 @@ import {
 } from "@/type/farmType";
 
 export function useStorefront() {
-  const { cartCount, toastMessage, addToCart } = useCart();
+  const { cartCount, toastMessage, addItem, buyNow, addToCart } = useCart();
   const [chickenList, setChickenList] = useState<ChickenProduct[]>([]);
   const [eggList, setEggList] = useState<EggProduct[]>([]);
   const [medicalList, setMedicalList] = useState<MedicalProduct[]>([]);
@@ -48,6 +48,8 @@ export function useStorefront() {
     medicalList,
     auctionList,
     isLoading,
-    addToCart: () => addToCart(1),
+    addItem,
+    buyNow,
+    addToCart,
   };
 }

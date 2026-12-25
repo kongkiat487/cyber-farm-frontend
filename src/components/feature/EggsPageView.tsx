@@ -10,6 +10,7 @@ import { EggCard } from "./EggCard";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
+import { toEggCartItem } from "@/utils/cartMapper";
 
 type TierFilter = "all" | EggProduct["tier"];
 
@@ -20,7 +21,7 @@ const EGG_PACKAGE_OPTIONS = [
 ] as const;
 
 export const EggsPageView: React.FC = () => {
-  const { cartCount, toastMessage, addToCart } = useCart();
+  const { cartCount, toastMessage, addItem, buyNow } = useCart();
 
   const [eggs, setEggs] = useState<EggProduct[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -46,10 +47,35 @@ export const EggsPageView: React.FC = () => {
     ? Math.round(selectedEgg.pricePerEgg * activePackage.qty * (1 - activePackage.discount))
     : 0;
 
-  const handleConfirmReserve = () => {
-    if (!selectedEgg) return;
-    addToCart(1, `${selectedEgg.code} (${activePackage.qty} ฟอง)`);
+  const buildPackageItem = () => {
+    if (!selectedEgg) return null;
+    const discountedUnit = Math.round(
+      selectedEgg.pricePerEgg * (1 - activePackage.discount)
+    );
+    return {
+      id: `${selectedEgg.id}-pkg-${activePackage.qty}`,
+      code: selectedEgg.code,
+      name: `${selectedEgg.pairName} (ชุด ${activePackage.qty} ฟอง)`,
+      categoryLabel: "ไข่เชื้อพร้อมเพาะ",
+      itemType: "egg" as const,
+      unitPrice: discountedUnit * activePackage.qty,
+      imageUrl: selectedEgg.imageUrl,
+      subtitle: `${selectedEgg.tier} • ${activePackage.label}`,
+    };
+  };
+
+  const handleConfirmReserve = (sourceEl?: HTMLElement | null) => {
+    const pkgItem = buildPackageItem();
+    if (!pkgItem) return;
+    addItem(pkgItem, 1, sourceEl);
     setSelectedEgg(null);
+  };
+
+  const handleBuyPackageNow = () => {
+    const pkgItem = buildPackageItem();
+    if (!pkgItem) return;
+    setSelectedEgg(null);
+    buyNow(pkgItem, 1);
   };
 
   return (
@@ -138,6 +164,7 @@ export const EggsPageView: React.FC = () => {
                   setSelectedEgg(item);
                   setSelectedQty(Math.min(3, item.availableCount) >= 3 ? 3 : 1);
                 }}
+                onBuyNow={(item) => buyNow(toEggCartItem(item))}
               />
             ))}
           </div>
@@ -162,8 +189,18 @@ export const EggsPageView: React.FC = () => {
                 <Button variant="outline" size="sm" onClick={() => setSelectedEgg(null)}>
                   ยกเลิก
                 </Button>
-                <Button variant="amber" size="sm" onClick={handleConfirmReserve}>
-                  ยืนยันเพิ่มลงตะกร้า
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={(e) => {
+                    const modalEl = e.currentTarget.closest(".rounded-2xl") as HTMLElement | null;
+                    handleConfirmReserve(modalEl || e.currentTarget);
+                  }}
+                >
+                  เพิ่มลงตะกร้า
+                </Button>
+                <Button variant="amber" size="sm" onClick={handleBuyPackageNow}>
+                  ซื้อเลย
                 </Button>
               </div>
             </>

@@ -13,7 +13,6 @@ const ICON_BY_ID: Record<string, IconName> = {
   "live-stream": "radio",
   auctions: "gavel",
   medical: "pill",
-  bloodline: "gitBranch",
 };
 
 const defaultCategories: CategoryItem[] = [
@@ -63,15 +62,6 @@ const defaultCategories: CategoryItem[] = [
     badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
     href: "/equipments",
   },
-  {
-    id: "bloodline",
-    name: "ผังสายเลือด",
-    subtitle: "พันธุกรรมย้อนหลัง 3 รุ่น",
-    icon: "gitBranch",
-    badge: "3 รุ่น",
-    badgeColor: "bg-amber-50 text-amber-800 border-amber-200",
-    href: "/#pedigree",
-  },
 ];
 
 export const CategorySection: React.FC<CategorySectionProps> = ({
@@ -92,7 +82,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         {categories.map((cat) => {
           const iconName = ICON_BY_ID[cat.id] || "package";
           return (

@@ -618,10 +618,25 @@ export const farmService = {
     if (!user) {
       return Promise.resolve([]);
     }
-    if (user.role === "admin") {
-      return Promise.resolve(mockReceipts);
+
+    let customReceipts: ReceiptOrder[] = [];
+    if (typeof window !== "undefined") {
+      try {
+        const saved = window.localStorage.getItem("cyber_farm_custom_receipts");
+        if (saved) {
+          customReceipts = JSON.parse(saved) as ReceiptOrder[];
+        }
+      } catch {
+        customReceipts = [];
+      }
     }
-    const ownReceipts = mockReceipts.filter(
+
+    const allReceipts = [...customReceipts, ...mockReceipts];
+
+    if (user.role === "admin") {
+      return Promise.resolve(allReceipts);
+    }
+    const ownReceipts = allReceipts.filter(
       (receipt) =>
         (user.memberCode && receipt.memberCode === user.memberCode) ||
         (user.phone && receipt.customerPhone === user.phone)

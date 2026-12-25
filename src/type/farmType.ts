@@ -166,6 +166,21 @@ export interface ReceiptOrder {
   note?: string;
 }
 
+export type CartItemType = "chicken" | "egg" | "medical" | "livePass";
+
+export interface CartItem {
+  id: string;
+  code: string;
+  name: string;
+  categoryLabel: string;
+  itemType: CartItemType;
+  unitPrice: number;
+  quantity: number;
+  imageUrl?: string;
+  subtitle?: string;
+  isDepositEligible?: boolean;
+}
+
 export interface ApiResponse<T = unknown> {
   success: boolean;
   data: T;

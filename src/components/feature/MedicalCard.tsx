@@ -7,17 +7,20 @@ import { Icon } from "@/components/ui/Icon";
 
 export interface MedicalCardProps {
   product: MedicalProduct;
-  onAddToCart?: (product: MedicalProduct) => void;
+  onAddToCart?: (product: MedicalProduct, sourceEl?: HTMLElement | null) => void;
+  onBuyNow?: (product: MedicalProduct) => void;
   onClick?: (product: MedicalProduct) => void;
 }
 
 export const MedicalCard: React.FC<MedicalCardProps> = ({
   product,
   onAddToCart,
+  onBuyNow,
   onClick,
 }) => {
   return (
     <div
+      data-product-card="true"
       onClick={() => onClick?.(product)}
       className="rounded-xl overflow-hidden bg-white border border-slate-200 hover:border-slate-300 transition-colors flex flex-col group text-slate-900 cursor-pointer"
     >
@@ -54,21 +57,43 @@ export const MedicalCard: React.FC<MedicalCardProps> = ({
           <span>ขายแล้ว {formatNumber(product.soldCount)} ชิ้น</span>
         </div>
 
-        <div className="flex items-center justify-between pt-3 border-t border-slate-100">
-          <span className="text-base font-bold text-slate-900">
-            {formatCurrency(product.price)}
-          </span>
-          <Button
-            size="sm"
-            variant="primary"
-            className="text-xs px-3"
-            onClick={(e) => {
-              e.stopPropagation();
-              onAddToCart?.(product);
-            }}
-          >
-            เพิ่มลงตะกร้า
-          </Button>
+        <div className="pt-3 border-t border-slate-100 space-y-2.5">
+          <div className="flex items-baseline justify-between">
+            <span className="text-[11px] text-slate-500">ราคาจำหน่าย</span>
+            <span className="text-base font-bold text-slate-900">
+              {formatCurrency(product.price)}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              size="sm"
+              variant="amber"
+              className="flex-1 text-xs"
+              onClick={(e) => {
+                e.stopPropagation();
+                if (onBuyNow) {
+                  onBuyNow(product);
+                } else {
+                  onAddToCart?.(product);
+                }
+              }}
+            >
+              <span>ซื้อเลย</span>
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              className="flex-1 text-xs"
+              onClick={(e) => {
+                e.stopPropagation();
+                const cardEl = e.currentTarget.closest("[data-product-card]") as HTMLElement | null;
+                onAddToCart?.(product, cardEl);
+              }}
+            >
+              <Icon name="cart" size={13} />
+              <span>+ ตะกร้า</span>
+            </Button>
+          </div>
         </div>
       </div>
     </div>

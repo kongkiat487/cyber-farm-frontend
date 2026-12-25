@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChickenDetailItem } from "@/type/farmType";
+import { toast } from "@/utils/toast";
 
 const mockDefaultChicken: ChickenDetailItem = {
   id: "chk-881",
@@ -86,7 +87,7 @@ export function useChickenDetail(initialData: ChickenDetailItem = mockDefaultChi
         }).catch(() => {});
       } else {
         navigator.clipboard.writeText(window.location.href);
-        alert("คัดลอกลิงก์เรียบร้อยแล้ว");
+        toast.success("คัดลอกลิงก์รายละเอียดไก่ชนเรียบร้อยแล้ว");
       }
     }
   };

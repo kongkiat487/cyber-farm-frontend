@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { RegisterFormData, AuthState, UserProfile } from "@/type/authType";
 import { authService } from "@/service/authService";
+import { toast } from "@/utils/toast";
 
 export function useRegister() {
   const router = useRouter();
@@ -57,7 +58,10 @@ export function useRegister() {
         localStorage.setItem("cyber_farm_user", JSON.stringify(user));
       }
 
-      alert(`🎉 ยินดีต้อนรับคุณ ${user.name} เข้าสู่ครอบครัว Cyber Gamecock!\nรหัสสมาชิกของคุณคือ: ${user.memberCode}`);
+      toast.success(
+        `ยินดีต้อนรับคุณ ${user.name} (รหัสสมาชิก: ${user.memberCode})`,
+        "สมัครสมาชิกสำเร็จ"
+      );
       router.push("/");
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : "เกิดข้อผิดพลาดในการลงทะเบียน";

@@ -7,7 +7,8 @@ import { Icon } from "@/components/ui/Icon";
 
 export interface ChickenCardProps {
   product: ChickenProduct;
-  onSelect?: (product: ChickenProduct) => void;
+  onSelect?: (product: ChickenProduct, sourceEl?: HTMLElement | null) => void;
+  onBuyNow?: (product: ChickenProduct) => void;
   onWatchVideo?: (product: ChickenProduct) => void;
   onClick?: (product: ChickenProduct) => void;
 }
@@ -15,11 +16,13 @@ export interface ChickenCardProps {
 export const ChickenCard: React.FC<ChickenCardProps> = ({
   product,
   onSelect,
+  onBuyNow,
   onWatchVideo,
   onClick,
 }) => {
   return (
     <div
+      data-product-card="true"
       onClick={() => onClick?.(product)}
       className="rounded-xl overflow-hidden bg-white border border-slate-200 hover:border-slate-300 transition-colors flex flex-col group text-slate-900 cursor-pointer"
     >
@@ -58,6 +61,20 @@ export const ChickenCard: React.FC<ChickenCardProps> = ({
               : "ปิดการขาย"}
           </Badge>
         </div>
+
+        {onWatchVideo && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onWatchVideo(product);
+            }}
+            className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-900/85 hover:bg-slate-900 text-white text-[11px] font-medium transition-colors cursor-pointer"
+          >
+            <Icon name="play" size={11} />
+            <span>คลิปเป้า</span>
+          </button>
+        )}
       </div>
 
       <div className="p-4 flex-1 flex flex-col justify-between gap-3">
@@ -99,24 +116,29 @@ export const ChickenCard: React.FC<ChickenCardProps> = ({
             className="flex-1 text-xs"
             onClick={(e) => {
               e.stopPropagation();
-              onSelect?.(product);
+              if (onBuyNow) {
+                onBuyNow(product);
+              } else {
+                onSelect?.(product);
+              }
             }}
             disabled={product.status !== "available"}
           >
-            <Icon name="cart" size={14} />
-            <span>สั่งซื้อทันที</span>
+            <span>ซื้อเลย</span>
           </Button>
           <Button
             size="sm"
             variant="outline"
-            className="text-xs px-3"
+            className="flex-1 text-xs"
             onClick={(e) => {
               e.stopPropagation();
-              onWatchVideo?.(product);
+              const cardEl = e.currentTarget.closest("[data-product-card]") as HTMLElement | null;
+              onSelect?.(product, cardEl);
             }}
+            disabled={product.status !== "available"}
           >
-            <Icon name="play" size={13} />
-            <span>คลิปเป้า</span>
+            <Icon name="cart" size={13} />
+            <span>เพิ่มลงตะกร้า</span>
           </Button>
         </div>
       </div>

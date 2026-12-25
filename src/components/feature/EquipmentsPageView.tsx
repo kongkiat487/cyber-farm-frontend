@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Icon } from "@/components/ui/Icon";
+import { toMedicalCartItem } from "@/utils/cartMapper";
 
 type CategoryFilter = "all" | MedicalProduct["category"];
 type SortOption = "popular" | "price-asc" | "price-desc";
@@ -24,7 +25,7 @@ const CATEGORIES: CategoryFilter[] = [
 ];
 
 export const EquipmentsPageView: React.FC = () => {
-  const { cartCount, toastMessage, addToCart } = useCart();
+  const { cartCount, toastMessage, addItem, buyNow } = useCart();
 
   const [products, setProducts] = useState<MedicalProduct[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -162,7 +163,8 @@ export const EquipmentsPageView: React.FC = () => {
                 key={med.id}
                 product={med}
                 onClick={setSelectedProduct}
-                onAddToCart={(item) => addToCart(1, item.name)}
+                onAddToCart={(item, sourceEl) => addItem(toMedicalCartItem(item), 1, sourceEl)}
+                onBuyNow={(item) => buyNow(toMedicalCartItem(item))}
               />
             ))}
           </div>
@@ -188,14 +190,25 @@ export const EquipmentsPageView: React.FC = () => {
                   ปิด
                 </Button>
                 <Button
-                  variant="primary"
+                  variant="amber"
                   size="sm"
                   onClick={() => {
-                    addToCart(1, selectedProduct.name);
+                    buyNow(toMedicalCartItem(selectedProduct));
                     setSelectedProduct(null);
                   }}
                 >
-                  เพิ่มลงตะกร้า
+                  ซื้อเลย
+                </Button>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={(e) => {
+                    const modalEl = e.currentTarget.closest(".rounded-2xl") as HTMLElement | null;
+                    addItem(toMedicalCartItem(selectedProduct), 1, modalEl || e.currentTarget);
+                    setSelectedProduct(null);
+                  }}
+                >
+                  + ตะกร้า
                 </Button>
               </div>
             </>

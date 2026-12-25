@@ -10,12 +10,13 @@ import { ChickenCard } from "./ChickenCard";
 import { ChickenDetailModal } from "./ChickenDetailModal";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
+import { toChickenCartItem } from "@/utils/cartMapper";
 
 type StatusFilter = "all" | "available" | "reserved";
 type StyleFilter = "all" | "ม้าล่อ" | "เชิงบน" | "ป่าก๋อย";
 
 export const ChickensPageView: React.FC = () => {
-  const { cartCount, toastMessage, addToCart } = useCart();
+  const { cartCount, toastMessage, addItem, buyNow } = useCart();
   const chickenDetail = useChickenDetail();
 
   const [chickens, setChickens] = useState<ChickenProduct[]>([]);
@@ -191,7 +192,8 @@ export const ChickensPageView: React.FC = () => {
                 key={chicken.id}
                 product={chicken}
                 onClick={() => openChickenModal(chicken, "info")}
-                onSelect={(item) => addToCart(1, `${item.code} ${item.name}`)}
+                onSelect={(item, sourceEl) => addItem(toChickenCartItem(item), 1, sourceEl)}
+                onBuyNow={(item) => buyNow(toChickenCartItem(item))}
                 onWatchVideo={(item) => openChickenModal(item, "video")}
               />
             ))}

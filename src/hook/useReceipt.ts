@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ReceiptOrder } from "@/type/farmType";
 import { UserProfile } from "@/type/authType";
 import { farmService } from "@/service/farmService";
+import { toast } from "@/utils/toast";
 
 export type ReceiptStatusFilter = "all" | ReceiptOrder["status"];
 
@@ -188,6 +189,7 @@ export function useReceipt(isOpen: boolean = true) {
       navigator.clipboard.writeText(receiptNo).catch(() => {});
     }
     setCopiedNotice(`คัดลอกเลขที่บิล ${receiptNo} แล้ว`);
+    toast.success(`คัดลอกเลขที่บิล ${receiptNo} แล้ว`);
     setTimeout(() => setCopiedNotice(null), 2200);
   };
 
@@ -197,6 +199,7 @@ export function useReceipt(isOpen: boolean = true) {
         item.receiptNo === receiptNo ? { ...item, status: "paid" } : item
       )
     );
+    toast.success(`ยืนยันการชำระเงินบิล ${receiptNo} ครบแล้ว`, "ชำระเงินสำเร็จ");
   };
 
   return {

@@ -32,7 +32,12 @@ export type IconName =
   | "lock"
   | "package"
   | "printer"
-  | "copy";
+  | "copy"
+  | "trash"
+  | "plus"
+  | "minus"
+  | "creditCard"
+  | "mapPin";
 
 export interface IconProps extends React.SVGProps<SVGSVGElement> {
   name: IconName;
@@ -304,6 +309,41 @@ export const Icon: React.FC<IconProps> = ({
         <svg {...shared}>
           <rect x="9" y="9" width="13" height="13" rx="2" />
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+      );
+    case "trash":
+      return (
+        <svg {...shared}>
+          <path d="M3 6h18" />
+          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+        </svg>
+      );
+    case "plus":
+      return (
+        <svg {...shared}>
+          <path d="M12 5v14" />
+          <path d="M5 12h14" />
+        </svg>
+      );
+    case "minus":
+      return (
+        <svg {...shared}>
+          <path d="M5 12h14" />
+        </svg>
+      );
+    case "creditCard":
+      return (
+        <svg {...shared}>
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <line x1="2" y1="10" x2="22" y2="10" />
+        </svg>
+      );
+    case "mapPin":
+      return (
+        <svg {...shared}>
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
         </svg>
       );
   }

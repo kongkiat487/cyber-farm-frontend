@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { LoginCredentials, AuthState, UserProfile } from "@/type/authType";
 import { authService } from "@/service/authService";
+import { toast } from "@/utils/toast";
 
 export function useLogin() {
   const router = useRouter();
@@ -52,6 +53,8 @@ export function useLogin() {
       if (typeof window !== "undefined") {
         localStorage.setItem("cyber_farm_user", JSON.stringify(user));
       }
+
+      toast.success(`ยินดีต้อนรับคุณ ${user.name}`, "เข้าสู่ระบบสำเร็จ");
 
       // Redirect back to home or previous page
       router.push("/");

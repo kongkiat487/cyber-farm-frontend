@@ -11,11 +11,15 @@ import { LiveAuctionSection } from "./LiveAuctionSection";
 import { ChickenCard } from "./ChickenCard";
 import { EggCard } from "./EggCard";
 import { MedicalCard } from "./MedicalCard";
-import { PedigreeSection } from "./PedigreeSection";
 import { LiveTrackingSection } from "./LiveTrackingSection";
 import { ChickenDetailModal } from "./ChickenDetailModal";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
+import {
+  toChickenCartItem,
+  toEggCartItem,
+  toMedicalCartItem,
+} from "@/utils/cartMapper";
 
 export const StorefrontView: React.FC = () => {
   const {
@@ -25,7 +29,8 @@ export const StorefrontView: React.FC = () => {
     eggList,
     medicalList,
     auctionList,
-    addToCart,
+    addItem,
+    buyNow,
   } = useStorefront();
 
   const chickenDetail = useChickenDetail();
@@ -101,7 +106,8 @@ export const StorefrontView: React.FC = () => {
                   images: [chicken.imageUrl],
                 });
               }}
-              onSelect={addToCart}
+              onSelect={(item, sourceEl) => addItem(toChickenCartItem(item), 1, sourceEl)}
+              onBuyNow={(item) => buyNow(toChickenCartItem(item))}
               onWatchVideo={(item) => {
                 chickenDetail.openDetail({
                   id: item.id,
@@ -149,7 +155,12 @@ export const StorefrontView: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {eggList.slice(0, 3).map((egg) => (
-            <EggCard key={egg.id} egg={egg} onReserve={addToCart} />
+            <EggCard
+              key={egg.id}
+              egg={egg}
+              onReserve={(item, sourceEl) => addItem(toEggCartItem(item), 1, sourceEl)}
+              onBuyNow={(item) => buyNow(toEggCartItem(item))}
+            />
           ))}
         </div>
       </section>
@@ -176,17 +187,17 @@ export const StorefrontView: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {medicalList.slice(0, 4).map((med) => (
-            <MedicalCard key={med.id} product={med} onAddToCart={addToCart} />
+            <MedicalCard
+              key={med.id}
+              product={med}
+              onAddToCart={(item, sourceEl) => addItem(toMedicalCartItem(item), 1, sourceEl)}
+              onBuyNow={(item) => buyNow(toMedicalCartItem(item))}
+            />
           ))}
         </div>
       </section>
 
-      {/* SECTION 7: Pedigree Tree */}
-      <section id="pedigree" className="scroll-mt-20">
-        <PedigreeSection />
-      </section>
-
-      {/* SECTION 8: Live Climate Van Tracking */}
+      {/* SECTION 7: Live Climate Van Tracking */}
       <section id="tracking" className="scroll-mt-20">
         <LiveTrackingSection />
       </section>

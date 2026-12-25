@@ -7,12 +7,16 @@ import { Icon } from "@/components/ui/Icon";
 
 export interface EggCardProps {
   egg: EggProduct;
-  onReserve?: (egg: EggProduct) => void;
+  onReserve?: (egg: EggProduct, sourceEl?: HTMLElement | null) => void;
+  onBuyNow?: (egg: EggProduct) => void;
 }
 
-export const EggCard: React.FC<EggCardProps> = ({ egg, onReserve }) => {
+export const EggCard: React.FC<EggCardProps> = ({ egg, onReserve, onBuyNow }) => {
   return (
-    <div className="rounded-xl overflow-hidden bg-white border border-slate-200 hover:border-slate-300 transition-colors flex flex-col group text-slate-900">
+    <div
+      data-product-card="true"
+      className="rounded-xl overflow-hidden bg-white border border-slate-200 hover:border-slate-300 transition-colors flex flex-col group text-slate-900"
+    >
       <div className="relative h-44 bg-slate-100 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -58,15 +62,28 @@ export const EggCard: React.FC<EggCardProps> = ({ egg, onReserve }) => {
           </Badge>
         </div>
 
-        <Button
-          size="sm"
-          variant="primary"
-          className="w-full text-xs font-semibold"
-          onClick={() => onReserve?.(egg)}
-        >
-          <Icon name="egg" size={14} />
-          <span>จองไข่เชื้อ</span>
-        </Button>
+        <div className="flex items-center gap-2 pt-1">
+          <Button
+            size="sm"
+            variant="amber"
+            className="flex-1 text-xs font-semibold"
+            onClick={() => (onBuyNow ? onBuyNow(egg) : onReserve?.(egg))}
+          >
+            <span>ซื้อเลย</span>
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            className="flex-1 text-xs font-medium"
+            onClick={(e) => {
+              const cardEl = e.currentTarget.closest("[data-product-card]") as HTMLElement | null;
+              onReserve?.(egg, cardEl);
+            }}
+          >
+            <Icon name="cart" size={13} />
+            <span>เพิ่มลงตะกร้า</span>
+          </Button>
+        </div>
       </div>
     </div>
   );

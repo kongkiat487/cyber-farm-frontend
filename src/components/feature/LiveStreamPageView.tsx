@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 
 export const LiveStreamPageView: React.FC = () => {
-  const { cartCount, toastMessage, addToCart } = useCart();
+  const { cartCount, toastMessage, addItem } = useCart();
 
   const [streams, setStreams] = useState<LiveStreamItem[]>([]);
   const [tickets, setTickets] = useState<LiveTicketPass[]>([]);
@@ -269,6 +269,7 @@ export const LiveStreamPageView: React.FC = () => {
           {tickets.map((pass) => (
             <div
               key={pass.id}
+              data-product-card="true"
               className={`rounded-xl p-6 border bg-white flex flex-col justify-between gap-4 ${
                 pass.recommended ? "border-amber-400" : "border-slate-200"
               }`}
@@ -303,7 +304,22 @@ export const LiveStreamPageView: React.FC = () => {
                 <Button
                   variant={pass.recommended ? "amber" : "primary"}
                   size="md"
-                  onClick={() => addToCart(1, pass.name)}
+                  onClick={(e) => {
+                    const cardEl = e.currentTarget.closest("[data-product-card]") as HTMLElement | null;
+                    addItem(
+                      {
+                        id: pass.id,
+                        code: pass.id.toUpperCase(),
+                        name: pass.name,
+                        categoryLabel: "บัตรรับชมถ่ายทอดสด",
+                        itemType: "livePass",
+                        unitPrice: pass.price,
+                        subtitle: pass.duration,
+                      },
+                      1,
+                      cardEl
+                    );
+                  }}
                 >
                   ซื้อบัตรรับชม
                 </Button>

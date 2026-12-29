@@ -7,6 +7,7 @@ import {
   LiveStreamItem,
   LiveTicketPass,
   ReceiptOrder,
+  NotificationItem,
 } from "@/type/farmType";
 import { UserProfile } from "@/type/authType";
 
@@ -659,6 +660,102 @@ const mockReceipts: ReceiptOrder[] = [
   },
 ];
 
+const mockNotifications: NotificationItem[] = [
+  {
+    id: "noti-ship-8902",
+    title: "รถตู้ควบคุมอุณหภูมิออกเดินทางแล้ว",
+    message: "พัสดุ CY-8902 (เจ้าเสือดำ แข้งหน้าถี่) กำลังมุ่งหน้าเขตจตุจักร อุณหภูมิคงที่ 25.2 °C",
+    category: "shipping",
+    createdAt: "15 นาทีที่แล้ว",
+    isRead: false,
+    memberCode: "CF-MEM99",
+    actionType: "tracking",
+    actionTarget: "CY-8902",
+    actionLabel: "ดูสถานะรถขนส่ง",
+  },
+  {
+    id: "noti-bill-0885",
+    title: "แจ้งเตือนบิลรอชำระเงิน INV-2026-0885",
+    message: "คำสั่งซื้อสมุนไพรบำรุงกำลัง ไซเบอร์ เพาเวอร์ รอการชำระเงินเพื่อจัดส่งรอบถัดไป",
+    category: "receipt",
+    createdAt: "2 ชั่วโมงที่แล้ว",
+    isRead: false,
+    memberCode: "CF-MEM99",
+    actionType: "receipt",
+    actionTarget: "INV-2026-0885",
+    actionLabel: "เปิดดูบิลใบเสร็จ",
+  },
+  {
+    id: "noti-ship-8801",
+    title: "อัปเดตตำแหน่งรถตู้แอร์ CY-8801",
+    message: "เจ้าพายุสายฟ้า (#CF-881) เดินทางถึงมอเตอร์เวย์ กม.48 คาดว่าถึงชลบุรี 16:30 น.",
+    category: "shipping",
+    createdAt: "25 นาทีที่แล้ว",
+    isRead: false,
+    memberCode: "CF-VIP99",
+    actionType: "tracking",
+    actionTarget: "CY-8801",
+    actionLabel: "ติดตามพัสดุ",
+  },
+  {
+    id: "noti-bill-0881",
+    title: "รับยอดมัดจำ 30% เรียบร้อยแล้ว",
+    message: "บิล INV-2026-0881 ยืนยันยอดมัดจำแล้ว ส่วนที่เหลือชำระเมื่อรับไก่ชนปลายทาง",
+    category: "receipt",
+    createdAt: "3 ชั่วโมงที่แล้ว",
+    isRead: true,
+    memberCode: "CF-VIP99",
+    actionType: "receipt",
+    actionTarget: "INV-2026-0881",
+    actionLabel: "ตรวจสอบใบเสร็จ",
+  },
+  {
+    id: "noti-ship-8802",
+    title: "ส่องตรวจเชื้อและแพ็กสุญญากาศเสร็จสิ้น",
+    message: "พัสดุ CY-8802 (ไข่เชื้อคู่ผสมเงินล้าน 3 ฟอง) เตรียมขึ้นรถตู้แอร์สายอีสานรอบ 20:00 น.",
+    category: "shipping",
+    createdAt: "1 ชั่วโมงที่แล้ว",
+    isRead: false,
+    memberCode: "CF-MEM412",
+    actionType: "tracking",
+    actionTarget: "CY-8802",
+    actionLabel: "ดูรายละเอียดจัดส่ง",
+  },
+  {
+    id: "noti-pub-auction",
+    title: "เปิดประมูลสดสายเลือดแชมป์คืนนี้",
+    message: "ห้องประมูลสดเปิดบิดพ่อพันธุ์สายหยกคีรีแท้ 100% พร้อมใบรับรอง DNA 3 รุ่น",
+    category: "auction",
+    createdAt: "30 นาทีที่แล้ว",
+    isRead: false,
+    actionType: "link",
+    actionTarget: "/auctions",
+    actionLabel: "เข้าห้องประมูลสด",
+  },
+  {
+    id: "noti-pub-live",
+    title: "กำลังถ่ายทอดสดสนามชนมาตรฐาน",
+    message: "รับชมคู่เอกชิงเดิมพันเงินล้าน และคลิปเตะเป้าคัดเกรดชุดใหม่ประจำสัปดาห์",
+    category: "live",
+    createdAt: "1 ชั่วโมงที่แล้ว",
+    isRead: false,
+    actionType: "link",
+    actionTarget: "/live",
+    actionLabel: "รับชมถ่ายทอดสด",
+  },
+  {
+    id: "noti-pub-egg",
+    title: "ไข่เชื้อคู่ผสม Tier VIP เปิดจองรอบใหม่",
+    message: "คู่ผสมพ่อหยกคีรี X แม่กุหลาบทอง คัดพิเศษจำนวนจำกัด รับประกันมีเชื้อ 100%",
+    category: "system",
+    createdAt: "เมื่อวานนี้",
+    isRead: true,
+    actionType: "link",
+    actionTarget: "/eggs",
+    actionLabel: "ดูคู่ผสมไข่เชื้อ",
+  },
+];
+
 export const farmService = {
   async getChickenList(): Promise<ChickenProduct[]> {
     return Promise.resolve(mockChickens);
@@ -752,6 +849,38 @@ export const farmService = {
         (user.phone && receipt.customerPhone === user.phone)
     );
     return Promise.resolve(ownReceipts);
+  },
+
+  async getNotificationList(user?: UserProfile | null): Promise<NotificationItem[]> {
+    let customNotifications: NotificationItem[] = [];
+    if (typeof window !== "undefined") {
+      try {
+        const saved = window.localStorage.getItem("cyber_farm_custom_notifications");
+        if (saved) {
+          customNotifications = JSON.parse(saved) as NotificationItem[];
+        }
+      } catch {
+        customNotifications = [];
+      }
+    }
+
+    const allNotifications = [...customNotifications, ...mockNotifications];
+
+    if (!user) {
+      // Guests only see public broadcasts (items without a specific memberCode)
+      return Promise.resolve(allNotifications.filter((item) => !item.memberCode));
+    }
+
+    if (user.role === "admin") {
+      return Promise.resolve(allNotifications);
+    }
+
+    // Logged-in members see their own personal alerts + public broadcasts
+    return Promise.resolve(
+      allNotifications.filter(
+        (item) => !item.memberCode || item.memberCode === user.memberCode
+      )
+    );
   },
 };
 

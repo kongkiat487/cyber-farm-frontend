@@ -17,7 +17,7 @@ export interface PageShellProps {
 export const PageShell: React.FC<PageShellProps> = ({
   children,
   cartCount,
-  notificationCount = 2,
+  notificationCount,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [receiptModalOpen, setReceiptModalOpen] = useState(false);

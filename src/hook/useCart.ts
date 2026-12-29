@@ -6,6 +6,7 @@ import { CartItem, CartItemType, ReceiptOrder } from "@/type/farmType";
 import { UserProfile } from "@/type/authType";
 import { toast } from "@/utils/toast";
 import { triggerFlyToCart } from "@/utils/flyToCart";
+import { pushCustomNotification } from "@/hook/useNotifications";
 
 const CART_ITEMS_STORAGE_KEY = "cyber_farm_cart_items";
 const CART_SELECTED_STORAGE_KEY = "cyber_farm_cart_selected";
@@ -446,6 +447,19 @@ export function useCart() {
             CUSTOM_RECEIPTS_STORAGE_KEY,
             JSON.stringify([newReceipt, ...existing])
           );
+
+          pushCustomNotification({
+            title: `ออกใบเสร็จ ${receiptNo} เรียบร้อยแล้ว`,
+            message: trackingId
+              ? `คำสั่งซื้อ ${orderRef} เตรียมจัดส่งด้วยรหัสพัสดุ ${trackingId}`
+              : `คำสั่งซื้อ ${orderRef} บันทึกเข้าระบบเรียบร้อยแล้ว`,
+            category: trackingId ? "shipping" : "receipt",
+            createdAt: "เมื่อสักครู่",
+            memberCode: currentUser?.memberCode,
+            actionType: trackingId ? "tracking" : "receipt",
+            actionTarget: trackingId || receiptNo,
+            actionLabel: trackingId ? `ติดตามพัสดุ ${trackingId}` : "เปิดดูใบเสร็จ",
+          });
 
           if (trackingId) {
             const newTracking = {

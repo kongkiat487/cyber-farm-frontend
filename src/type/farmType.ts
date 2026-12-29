@@ -190,6 +190,26 @@ export interface CartItem {
   isDepositEligible?: boolean;
 }
 
+export type NotificationCategory =
+  | "shipping"
+  | "receipt"
+  | "auction"
+  | "live"
+  | "system";
+
+export interface NotificationItem {
+  id: string;
+  title: string;
+  message: string;
+  category: NotificationCategory;
+  createdAt: string;
+  isRead: boolean;
+  memberCode?: string;
+  actionType?: "tracking" | "receipt" | "link";
+  actionTarget?: string;
+  actionLabel?: string;
+}
+
 export interface ApiResponse<T = unknown> {
   success: boolean;
   data: T;

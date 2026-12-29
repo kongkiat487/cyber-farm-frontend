@@ -22,6 +22,7 @@ export interface HeaderNavProps {
   notificationCount?: number;
   onOpenSidebar?: () => void;
   onOpenReceipts?: () => void;
+  onOpenTracking?: () => void;
 }
 
 export const HeaderNav: React.FC<HeaderNavProps> = ({
@@ -29,6 +30,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
   notificationCount = 2,
   onOpenSidebar,
   onOpenReceipts,
+  onOpenTracking,
 }) => {
   const pathname = usePathname();
   const { cartCount: sharedCartCount } = useCart();
@@ -78,14 +80,15 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
 
         {/* Right: Clean Utility Actions */}
         <div className="flex items-center gap-1.5 sm:gap-2 text-xs shrink-0">
-          <Link
-            href="/#tracking"
+          <button
+            type="button"
+            onClick={onOpenTracking}
             aria-label="ติดตามขนส่ง"
-            className="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium transition-colors cursor-pointer"
           >
             <Icon name="truck" size={16} className="text-slate-500" />
             <span className="hidden sm:inline">ติดตามขนส่ง</span>
-          </Link>
+          </button>
 
           <button
             type="button"

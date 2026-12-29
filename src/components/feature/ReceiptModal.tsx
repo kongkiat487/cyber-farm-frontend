@@ -22,9 +22,14 @@ const STATUS_META: Record<
 export interface ReceiptModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onOpenTracking?: (trackingId?: string) => void;
 }
 
-export const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose }) => {
+export const ReceiptModal: React.FC<ReceiptModalProps> = ({
+  isOpen,
+  onClose,
+  onOpenTracking,
+}) => {
   const {
     receipts,
     isAuthenticated,
@@ -73,14 +78,18 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose }) =
               </Button>
 
               {selectedReceipt.trackingId && (
-                <Link
-                  href="/#tracking"
-                  onClick={onClose}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors"
+                <button
+                  type="button"
+                  onClick={() => {
+                    const targetId = selectedReceipt.trackingId;
+                    onClose();
+                    onOpenTracking?.(targetId);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors cursor-pointer"
                 >
                   <Icon name="truck" size={14} />
                   <span>ติดตามพัสดุ {selectedReceipt.trackingId}</span>
-                </Link>
+                </button>
               )}
             </div>
 

@@ -5,6 +5,7 @@ import { SidebarNav } from "./SidebarNav";
 import { HeaderNav } from "./HeaderNav";
 import { Footer } from "./Footer";
 import { ReceiptModal } from "./ReceiptModal";
+import { TrackingModal } from "./TrackingModal";
 
 export interface PageShellProps {
   children: React.ReactNode;
@@ -20,6 +21,13 @@ export const PageShell: React.FC<PageShellProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [receiptModalOpen, setReceiptModalOpen] = useState(false);
+  const [trackingModalOpen, setTrackingModalOpen] = useState(false);
+  const [activeTrackingId, setActiveTrackingId] = useState<string | undefined>(undefined);
+
+  const handleOpenTracking = (trackingId?: string) => {
+    setActiveTrackingId(trackingId);
+    setTrackingModalOpen(true);
+  };
 
   return (
     <div className="min-h-screen flex bg-slate-50 text-slate-900 font-sans selection:bg-amber-200 selection:text-slate-900">
@@ -36,6 +44,7 @@ export const PageShell: React.FC<PageShellProps> = ({
           notificationCount={notificationCount}
           onOpenSidebar={() => setMobileMenuOpen(true)}
           onOpenReceipts={() => setReceiptModalOpen(true)}
+          onOpenTracking={() => handleOpenTracking(undefined)}
         />
 
         <main
@@ -53,6 +62,15 @@ export const PageShell: React.FC<PageShellProps> = ({
       <ReceiptModal
         isOpen={receiptModalOpen}
         onClose={() => setReceiptModalOpen(false)}
+        onOpenTracking={handleOpenTracking}
+      />
+
+      {/* Live Shipment Tracking Popup Modal */}
+      <TrackingModal
+        isOpen={trackingModalOpen}
+        onClose={() => setTrackingModalOpen(false)}
+        initialTrackingId={activeTrackingId}
+        onOpenReceipt={() => setReceiptModalOpen(true)}
       />
     </div>
   );

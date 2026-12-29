@@ -402,10 +402,11 @@ export function useCart() {
       const isDeposit = input.paymentMode === "deposit" && canUseDeposit;
       const depositPaid = isDeposit ? Math.round(netTotal * 0.3) : undefined;
 
+      const trackingId = hasPhysicalGoods ? `CY-${randomNum}` : undefined;
       const newReceipt: ReceiptOrder = {
         receiptNo,
         orderRef,
-        trackingId: hasPhysicalGoods ? `CY-${randomNum}` : undefined,
+        trackingId,
         issuedAt: "23 ธ.ค. 2569 • เมื่อสักครู่",
         status: isDeposit ? "deposit" : "paid",
         paymentMethod:
@@ -445,6 +446,41 @@ export function useCart() {
             CUSTOM_RECEIPTS_STORAGE_KEY,
             JSON.stringify([newReceipt, ...existing])
           );
+
+          if (trackingId) {
+            const newTracking = {
+              trackingId,
+              orderRef,
+              receiptNo,
+              memberCode: currentUser?.memberCode || "CF-GUEST",
+              recipientName: input.customerName,
+              recipientPhone: input.customerPhone,
+              itemDescription: selectedItems
+                .map((i) => `${i.name} x${i.quantity}`)
+                .join(", "),
+              status: "เตรียมจัดส่ง" as const,
+              origin: "ศูนย์กระจายพันธุ์ Cyber Farm (จ.พระนครศรีอยุธยา)",
+              destination:
+                input.shippingMethod === "pickup"
+                  ? "นัดรับสินค้าที่หน้าฟาร์ม Cyber Gamecock (จ.พระนครศรีอยุธยา)"
+                  : input.customerAddress,
+              currentLocation: "รับคำสั่งซื้อเข้าระบบแล้ว กำลังเตรียมแพ็กและตรวจเช็กอุณหภูมิ",
+              driverName: "รอจัดสรรรถตู้ควบคุมอุณหภูมิ",
+              driverPhone: "02-888-9900",
+              vehiclePlate: hasLiveChicken
+                ? "รถตู้ควบคุมอุณหภูมิ VIP"
+                : "รถขนส่งควบคุมอุณหภูมิมาตรฐาน",
+              dispatchedAt: "กำลังจัดเตรียมรอบรถ",
+              estArrival: input.shippingMethod === "pickup" ? "นัดรับที่ฟาร์ม" : "ภายใน 1-2 วันทำการ",
+              vanTemp: hasLiveChicken ? "25.4 °C" : "24.5 °C",
+            };
+            const rawTrackings = window.localStorage.getItem("cyber_farm_custom_trackings");
+            const existingTrackings = rawTrackings ? JSON.parse(rawTrackings) : [];
+            window.localStorage.setItem(
+              "cyber_farm_custom_trackings",
+              JSON.stringify([newTracking, ...existingTrackings])
+            );
+          }
         } catch {
           // Ignore storage errors
         }

@@ -10,7 +10,7 @@ export * from "./ChickenCard";
 export * from "./EggCard";
 export * from "./MedicalCard";
 export * from "./PedigreeSection";
-export * from "./LiveTrackingSection";
+export * from "./TrackingModal";
 export * from "./ChickenDetailModal";
 export * from "./ChickenForm";
 export * from "./LoginForm";

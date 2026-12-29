@@ -7,3 +7,4 @@ export * from "./useChickenDetail";
 export * from "./useLogin";
 export * from "./useRegister";
 export * from "./useReceipt";
+export * from "./useNotifications";

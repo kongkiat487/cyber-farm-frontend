@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/hook/useCart";
+import { useNotifications } from "@/hook/useNotifications";
+import { NotificationPopover } from "./NotificationPopover";
 import { Icon } from "@/components/ui/Icon";
 import { CART_LANDED_EVENT } from "@/utils/flyToCart";
 
@@ -27,16 +29,19 @@ export interface HeaderNavProps {
 
 export const HeaderNav: React.FC<HeaderNavProps> = ({
   cartCount,
-  notificationCount = 2,
+  notificationCount,
   onOpenSidebar,
   onOpenReceipts,
   onOpenTracking,
 }) => {
   const pathname = usePathname();
   const { cartCount: sharedCartCount } = useCart();
+  const notificationHook = useNotifications();
   const displayCartCount = cartCount ?? sharedCartCount;
+  const displayNotificationCount = notificationCount ?? notificationHook.unreadCount;
   const pageTitle = ROUTE_TITLES[pathname] || "CYBER GAMECOCK";
   const [cartPop, setCartPop] = useState(false);
+  const [notificationOpen, setNotificationOpen] = useState(false);
 
   useEffect(() => {
     let resetTimer: number | undefined;
@@ -100,18 +105,35 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
             <span className="hidden md:inline">ใบเสร็จ</span>
           </button>
 
-          <button
-            type="button"
-            className="relative p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 cursor-pointer"
-            aria-label="การแจ้งเตือน"
-          >
-            <Icon name="bell" size={16} />
-            {notificationCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 bg-rose-600 text-white rounded-full text-[10px] flex items-center justify-center font-semibold">
-                {notificationCount}
-              </span>
-            )}
-          </button>
+          <div className="relative">
+            <button
+              type="button"
+              data-notification-trigger="true"
+              onClick={() => setNotificationOpen((prev) => !prev)}
+              aria-expanded={notificationOpen}
+              className={`relative p-2 rounded-lg border transition-colors cursor-pointer ${
+                notificationOpen
+                  ? "border-amber-400 bg-amber-50 text-amber-800"
+                  : "border-slate-200 bg-white hover:bg-slate-50 text-slate-600"
+              }`}
+              aria-label="การแจ้งเตือน"
+            >
+              <Icon name="bell" size={16} />
+              {displayNotificationCount > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 bg-rose-600 text-white rounded-full text-[10px] flex items-center justify-center font-semibold">
+                  {displayNotificationCount > 9 ? "9+" : displayNotificationCount}
+                </span>
+              )}
+            </button>
+
+            <NotificationPopover
+              isOpen={notificationOpen}
+              onClose={() => setNotificationOpen(false)}
+              onOpenReceipts={onOpenReceipts}
+              onOpenTracking={onOpenTracking}
+              notificationHook={notificationHook}
+            />
+          </div>
 
           <Link
             href="/cart"

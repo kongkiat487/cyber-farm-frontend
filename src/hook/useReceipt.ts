@@ -5,6 +5,7 @@ import { ReceiptOrder } from "@/type/farmType";
 import { UserProfile } from "@/type/authType";
 import { farmService } from "@/service/farmService";
 import { toast } from "@/utils/toast";
+import { pushCustomNotification } from "@/hook/useNotifications";
 
 export type ReceiptStatusFilter = "all" | ReceiptOrder["status"];
 
@@ -194,11 +195,24 @@ export function useReceipt(isOpen: boolean = true) {
   };
 
   const handleMarkPaidDemo = (receiptNo: string) => {
+    const target = receipts.find((item) => item.receiptNo === receiptNo);
     setReceipts((prev) =>
       prev.map((item) =>
         item.receiptNo === receiptNo ? { ...item, status: "paid" } : item
       )
     );
+    pushCustomNotification({
+      title: `ยืนยันชำระเงินครบแล้ว (${receiptNo})`,
+      message: target?.trackingId
+        ? `บิล ${receiptNo} ชำระครบถ้วน พร้อมจัดส่งพัสดุ ${target.trackingId}`
+        : `บิล ${receiptNo} ได้รับการยืนยันยอดชำระครบถ้วนแล้ว`,
+      category: "receipt",
+      createdAt: "เมื่อสักครู่",
+      memberCode: target?.memberCode || currentUser?.memberCode,
+      actionType: "receipt",
+      actionTarget: receiptNo,
+      actionLabel: "ดูใบเสร็จรับเงิน",
+    });
     toast.success(`ยืนยันการชำระเงินบิล ${receiptNo} ครบแล้ว`, "ชำระเงินสำเร็จ");
   };
 

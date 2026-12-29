@@ -346,23 +346,98 @@ const mockLiveTickets: LiveTicketPass[] = [
 ];
 
 const mockTrackings: Record<string, TrackingOrder> = {
+  "CY-8902": {
+    trackingId: "CY-8902",
+    orderRef: "ORD-8902",
+    receiptNo: "INV-2026-0890",
+    memberCode: "CF-MEM99",
+    recipientName: "สมาชิก Cyber Gamecock",
+    recipientPhone: "086-777-7777",
+    itemDescription: "เจ้าเสือดำ แข้งหน้าถี่ ปากไว (พร้อมใบรับรอง DNA) + กรงแอร์มาตรฐาน",
+    status: "กำลังขนส่ง (รถแอร์)",
+    origin: "ศูนย์กระจายพันธุ์ Cyber Farm (จ.พระนครศรีอยุธยา)",
+    destination: "55/9 ถ.พหลโยธิน เขตจตุจักร กทม. 10900",
+    currentLocation: "ด่านทางด่วนดินแดง (มุ่งหน้าจตุจักร)",
+    driverName: "นายวีระชัย ขนส่งสัตว์ปีก",
+    driverPhone: "081-990-4411",
+    vehiclePlate: "ฮภ-4821 กรุงเทพมหานคร (รถตู้ควบคุมอุณหภูมิ)",
+    dispatchedAt: "17 ธ.ค. 2569 • 11:30 น.",
+    estArrival: "วันนี้ 15:45 น.",
+    vanTemp: "25.2 °C",
+  },
+  "CY-8854": {
+    trackingId: "CY-8854",
+    orderRef: "ORD-8854",
+    receiptNo: "INV-2026-0885",
+    memberCode: "CF-MEM99",
+    recipientName: "สมาชิก Cyber Gamecock",
+    recipientPhone: "086-777-7777",
+    itemDescription: "สมุนไพรบำรุงกำลัง ไซเบอร์ เพาเวอร์ (2 กระปุก) + วิตามินแคลเซียม",
+    status: "เตรียมจัดส่ง",
+    origin: "คลังเวชภัณฑ์ Cyber Farm (จ.พระนครศรีอยุธยา)",
+    destination: "55/9 ถ.พหลโยธิน เขตจตุจักร กทม. 10900",
+    currentLocation: "จุดแพ็กสินค้าและตรวจสอบอุณหภูมิคลังกลาง",
+    driverName: "รอจัดสรรรถขนส่งรอบถัดไป",
+    driverPhone: "02-888-9900",
+    vehiclePlate: "พัสดุด่วนควบคุมอุณหภูมิ",
+    dispatchedAt: "รอปล่อยรถรอบ 09:00 น.",
+    estArrival: "พรุ่งนี้ 14:00 น.",
+    vanTemp: "24.8 °C",
+  },
   "CY-8801": {
     trackingId: "CY-8801",
-    recipientName: "คุณสมศักดิ์ ส.ไก่ชน (ชลบุรี)",
-    itemDescription: "ไก่ชนมีชีวิต (เจ้าพยัคฆ์ดำ) + กรงแอร์มาตรฐาน",
+    orderRef: "ORD-8801",
+    receiptNo: "INV-2026-0881",
+    memberCode: "CF-VIP99",
+    recipientName: "คุณสมศักดิ์ ส.ไก่ชน",
+    recipientPhone: "089-456-7890",
+    itemDescription: "เจ้าพายุสายฟ้า (#CF-881) + สมุนไพรบำรุงกำลัง 2 กระปุก",
     status: "กำลังขนส่ง (รถแอร์)",
-    origin: "ศูนย์กระจายพันธุ์ Cyber Farm (อยุธยา)",
-    destination: "ปลายทาง อำเภอเมือง จ.ชลบุรี",
+    origin: "ศูนย์กระจายพันธุ์ Cyber Farm (จ.พระนครศรีอยุธยา)",
+    destination: "142/8 ม.4 ต.บ้านสวน อ.เมือง จ.ชลบุรี 20000",
+    currentLocation: "ทางหลวงพิเศษหมายเลข 7 (มอเตอร์เวย์ กม.48)",
+    driverName: "นายพงษ์ศักดิ์ สายชล",
+    driverPhone: "089-112-3344",
+    vehiclePlate: "นข-8810 พระนครศรีอยุธยา (รถตู้แอร์ VIP)",
+    dispatchedAt: "17 ธ.ค. 2569 • 10:30 น.",
     estArrival: "วันนี้ 16:30 น.",
-    vanTemp: "25.4 °C (ระบบควบคุมอุณหภูมิสมบูรณ์)",
+    vanTemp: "25.4 °C",
+  },
+  "CY-8601": {
+    trackingId: "CY-8601",
+    orderRef: "ORD-8601",
+    receiptNo: "INV-2026-0860",
+    memberCode: "CF-VIP99",
+    recipientName: "คุณสมศักดิ์ ส.ไก่ชน",
+    recipientPhone: "089-456-7890",
+    itemDescription: "สังเวียนฝึกซ้อมพับเก็บได้ มาตรฐาน 3.2 เมตร",
+    status: "จัดส่งแล้ว",
+    origin: "คลังอุปกรณ์ Cyber Farm (จ.พระนครศรีอยุธยา)",
+    destination: "142/8 ม.4 ต.บ้านสวน อ.เมือง จ.ชลบุรี 20000",
+    currentLocation: "ส่งมอบถึงมือผู้รับเรียบร้อยแล้ว (เซ็นรับโดย คุณสมศักดิ์)",
+    driverName: "นายพงษ์ศักดิ์ สายชล",
+    driverPhone: "089-112-3344",
+    vehiclePlate: "นข-8810 พระนครศรีอยุธยา",
+    dispatchedAt: "10 ธ.ค. 2569 • 13:00 น.",
+    estArrival: "ส่งถึงเมื่อ 10 ธ.ค. 2569 • 16:50 น.",
+    vanTemp: "25.0 °C",
   },
   "CY-8802": {
     trackingId: "CY-8802",
-    recipientName: "คุณประพันธ์ (ขอนแก่น)",
-    itemDescription: "ไข่เชื้อ Tier VIP จำนวน 3 ฟอง (กล่องโฟมกันกระแทกสุญญากาศ)",
+    orderRef: "ORD-8742",
+    receiptNo: "INV-2026-0874",
+    memberCode: "CF-MEM412",
+    recipientName: "คุณประพันธ์ ซุ้มพยัคฆ์อีสาน",
+    recipientPhone: "081-234-9988",
+    itemDescription: "ไข่เชื้อคู่ผสมเงินล้าน Tier VIP จำนวน 3 ฟอง (กล่องโฟมสุญญากาศ) + นวมครอบเดือย",
     status: "เตรียมจัดส่ง",
-    origin: "ศูนย์เพาะพันธุ์ Cyber Farm",
-    destination: "อ.เมือง จ.ขอนแก่น",
+    origin: "ศูนย์เพาะพันธุ์ Cyber Farm (จ.พระนครศรีอยุธยา)",
+    destination: "88/12 ถ.มิตรภาพ ต.ในเมือง อ.เมือง จ.ขอนแก่น 40000",
+    currentLocation: "ห้องควบคุมอุณหภูมิไข่เชื้อ (แพ็กสุญญากาศเสร็จสิ้น)",
+    driverName: "นายสุริยา สายอีสาน",
+    driverPhone: "084-332-7788",
+    vehiclePlate: "ฮท-3902 กรุงเทพมหานคร (รถตู้แอร์สายอีสาน)",
+    dispatchedAt: "เตรียมปล่อยรถรอบ 20:00 น.",
     estArrival: "พรุ่งนี้ 11:00 น.",
     vanTemp: "24.0 °C",
   },
@@ -372,7 +447,7 @@ const mockReceipts: ReceiptOrder[] = [
   {
     receiptNo: "INV-2026-0890",
     orderRef: "ORD-8902",
-    trackingId: "CY-8801",
+    trackingId: "CY-8902",
     issuedAt: "17 ธ.ค. 2569 • 10:15 น.",
     status: "paid",
     paymentMethod: "PromptPay QR (ธนาคารกสิกรไทย)",
@@ -397,6 +472,7 @@ const mockReceipts: ReceiptOrder[] = [
   {
     receiptNo: "INV-2026-0885",
     orderRef: "ORD-8854",
+    trackingId: "CY-8854",
     issuedAt: "16 ธ.ค. 2569 • 16:30 น.",
     status: "pending",
     paymentMethod: "รอการชำระเงิน (PromptPay QR)",
@@ -463,6 +539,7 @@ const mockReceipts: ReceiptOrder[] = [
   {
     receiptNo: "INV-2026-0860",
     orderRef: "ORD-8601",
+    trackingId: "CY-8601",
     issuedAt: "10 ธ.ค. 2569 • 11:20 น.",
     status: "paid",
     paymentMethod: "โอนผ่านบัญชีธนาคาร (กสิกรไทย)",
@@ -610,6 +687,39 @@ export const farmService = {
   async getTrackingById(id: string): Promise<TrackingOrder | null> {
     const formattedId = id.trim().toUpperCase();
     return Promise.resolve(mockTrackings[formattedId] || null);
+  },
+
+  async getTrackingList(user?: UserProfile | null): Promise<TrackingOrder[]> {
+    // Enforce authorization boundary: guests cannot fetch shipment list, members only receive their own shipments,
+    // and only admin can view all customers' shipments.
+    if (!user) {
+      return Promise.resolve([]);
+    }
+
+    let customTrackings: TrackingOrder[] = [];
+    if (typeof window !== "undefined") {
+      try {
+        const saved = window.localStorage.getItem("cyber_farm_custom_trackings");
+        if (saved) {
+          customTrackings = JSON.parse(saved) as TrackingOrder[];
+        }
+      } catch {
+        customTrackings = [];
+      }
+    }
+
+    const allTrackings = [...customTrackings, ...Object.values(mockTrackings)];
+
+    if (user.role === "admin") {
+      return Promise.resolve(allTrackings);
+    }
+
+    const ownTrackings = allTrackings.filter(
+      (item) =>
+        (user.memberCode && item.memberCode === user.memberCode) ||
+        (user.phone && item.recipientPhone === user.phone)
+    );
+    return Promise.resolve(ownTrackings);
   },
 
   async getReceiptList(user?: UserProfile | null): Promise<ReceiptOrder[]> {

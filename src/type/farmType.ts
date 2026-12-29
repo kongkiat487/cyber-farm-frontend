@@ -130,11 +130,20 @@ export interface BloodlinePedigree {
 
 export interface TrackingOrder {
   trackingId: string;
+  orderRef?: string;
+  receiptNo?: string;
+  memberCode: string;
   recipientName: string;
+  recipientPhone: string;
   itemDescription: string;
   status: "จัดส่งแล้ว" | "กำลังขนส่ง (รถแอร์)" | "เตรียมจัดส่ง";
   origin: string;
   destination: string;
+  currentLocation?: string;
+  driverName?: string;
+  driverPhone?: string;
+  vehiclePlate?: string;
+  dispatchedAt?: string;
   estArrival: string;
   vanTemp: string;
 }

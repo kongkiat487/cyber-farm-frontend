@@ -11,7 +11,6 @@ import { LiveAuctionSection } from "./LiveAuctionSection";
 import { ChickenCard } from "./ChickenCard";
 import { EggCard } from "./EggCard";
 import { MedicalCard } from "./MedicalCard";
-import { LiveTrackingSection } from "./LiveTrackingSection";
 import { ChickenDetailModal } from "./ChickenDetailModal";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
@@ -195,11 +194,6 @@ export const StorefrontView: React.FC = () => {
             />
           ))}
         </div>
-      </section>
-
-      {/* SECTION 7: Live Climate Van Tracking */}
-      <section id="tracking" className="scroll-mt-20">
-        <LiveTrackingSection />
       </section>
 
       {/* Chicken Detail Modal */}
